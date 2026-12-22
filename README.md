@@ -9,6 +9,8 @@
 
 <div align="center">
   <sub><code>PALANPUR, INDIA</code> &nbsp; / &nbsp; <code>IT ENGINEERING</code> &nbsp; / &nbsp; <code>SOFTWARE · SECURITY · AI</code></sub>
+  <br><br>
+  <img src="https://komarev.com/ghpvc/?username=Yashrajdesai99&label=PROFILE+VIEWS&color=f04444&labelColor=0b0b0d&style=flat-square" alt="Profile Views" />
 </div>
 
 <br>
@@ -34,16 +36,16 @@ My interests move between **frontend and full-stack development, interactive 3D/
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/Yashrajdesai99/Lithos"><img src="assets/project-lithos.svg" width="100%" alt="Lithos — silicon hardware storefront and AI PC builder" /></a>
-      <h3><a href="https://github.com/Yashrajdesai99/Lithos">01 / LITHOS ↗</a> &nbsp;<sub><a href="https://lithosx.ai.studio">LIVE ↗</a></sub></h3>
-      Full-stack silicon hardware storefront &amp; AI PC builder with a spotlight geology hero, liquid-glass UI system, 53 INR-indexed components, EMI/UPI checkout, and Gemini-powered assistants with offline fallbacks.
-      <br><br><code>REACT 19</code> &nbsp; <code>EXPRESS</code> &nbsp; <code>GEMINI AI</code>
-    </td>
-    <td width="50%" valign="top">
       <a href="https://github.com/Yashrajdesai99/MUSEO_"><img src="assets/project-museo.svg" width="100%" alt="MUSEO — interactive 3D digital museum spanning 4.54 billion years" /></a>
-      <h3><a href="https://github.com/Yashrajdesai99/MUSEO_">02 / MUSEO ↗</a> &nbsp;<sub><a href="https://museo-deeptime.vercel.app">LIVE ↗</a></sub></h3>
+      <h3><a href="https://github.com/Yashrajdesai99/MUSEO_">01 / MUSEO ↗</a> &nbsp;<sub><a href="https://museo-deeptime.vercel.app">LIVE ↗</a></sub></h3>
       Interactive 3D digital museum spanning 4.54 billion years of Earth history and human antiquity — real-time WebGL Time Machine, 44 cataloged specimens with field dossiers, and a Swiss-Bauhaus obsidian UI.
       <br><br><code>NEXT.JS 16</code> &nbsp; <code>THREE.JS</code> &nbsp; <code>WEBGL</code>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/Yashrajdesai99/Lithos"><img src="assets/project-lithos.svg" width="100%" alt="Lithos — silicon hardware storefront and AI PC builder" /></a>
+      <h3><a href="https://github.com/Yashrajdesai99/Lithos">02 / LITHOS ↗</a> &nbsp;<sub><a href="https://lithosx.ai.studio">LIVE ↗</a></sub></h3>
+      Full-stack silicon hardware storefront &amp; AI PC builder with a spotlight geology hero, liquid-glass UI system, 53 INR-indexed components, EMI/UPI checkout, and Gemini-powered assistants with offline fallbacks.
+      <br><br><code>REACT 19</code> &nbsp; <code>EXPRESS</code> &nbsp; <code>GEMINI AI</code>
     </td>
   </tr>
   <tr>
