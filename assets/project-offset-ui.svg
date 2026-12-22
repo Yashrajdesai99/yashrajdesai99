@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="310" viewBox="0 0 720 310" role="img" aria-labelledby="t d">
+  <title id="t">OFFSET UI — living optical UI matrix and playground</title>
+  <desc id="d">An isometric beveled glass tile matrix with pulsing crimson wave ripples, 45-degree specimen callout pins, and dark laser-red styling matching the profile identity system.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#171517"/>
+      <stop offset="1" stop-color="#08080a"/>
+    </linearGradient>
+    <linearGradient id="tile" x2="1" y2="1">
+      <stop stop-color="#2c262a"/>
+      <stop offset="1" stop-color="#121014"/>
+    </linearGradient>
+    <linearGradient id="tileHot" x2="1" y2="1">
+      <stop stop-color="#ff6b70"/>
+      <stop offset="1" stop-color="#7c161d"/>
+    </linearGradient>
+    <linearGradient id="shine" x2="1">
+      <stop stop-color="#ff5b60" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#ff8f93" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#ff5b60" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="1">
+      <stop stop-color="#f04444" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#ff7378"/>
+      <stop offset="1" stop-color="#f04444" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#fff" stroke-opacity=".04"/>
+    </pattern>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+    <clipPath id="cardclip">
+      <rect width="720" height="310" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardclip)">
+    <rect width="720" height="310" rx="12" fill="url(#bg)"/>
+    <rect width="720" height="310" rx="12" fill="url(#grid)"/>
+
+    <!-- Ambient glow beneath matrix -->
+    <ellipse cx="512" cy="156" rx="140" ry="68" fill="#f04444" opacity=".12" filter="url(#glow)"/>
+
+    <!-- Optical Glass Isometric Matrix -->
+    <g transform="translate(506 154)" stroke-width=".9">
+      <!-- Row 0 (back) -->
+      <path d="M0 -84 L22 -73 L0 -62 L-22 -73 Z" fill="url(#tile)" stroke="#5c4c50"/>
+      <path d="M26 -71 L48 -60 L26 -49 L4 -60 Z" fill="url(#tile)" stroke="#5c4c50"/>
+      <path d="M52 -58 L74 -47 L52 -36 L30 -47 Z" fill="url(#tile)" stroke="#5c4c50"/>
+      <path d="M78 -45 L100 -34 L78 -23 L56 -34 Z" fill="url(#tile)" stroke="#5c4c50"/>
+
+      <!-- Row 1 -->
+      <path d="M-26 -71 L-4 -60 L-26 -49 L-48 -60 Z" fill="url(#tile)" stroke="#5c4c50"/>
+      <path d="M0 -58 L22 -47 L0 -36 L-22 -47 Z" fill="url(#tile)" stroke="#7c5c61">
+        <animate attributeName="opacity" values=".7;1;.7" dur="2.8s" begin="-0.3s" repeatCount="indefinite"/>
+      </path>
+      <path d="M26 -45 L48 -34 L26 -23 L4 -34 Z" fill="url(#tileHot)" stroke="#ff999c">
+        <animate attributeName="opacity" values=".45;1;.45" dur="2.8s" begin="-0.6s" repeatCount="indefinite"/>
+      </path>
+      <path d="M52 -32 L74 -21 L52 -10 L30 -21 Z" fill="url(#tile)" stroke="#6d565b"/>
+      <path d="M78 -19 L100 -8 L78 3 L56 -8 Z" fill="url(#tile)" stroke="#5c4c50"/>
+
+      <!-- Row 2 (center spine) -->
+      <path d="M-52 -58 L-30 -47 L-52 -36 L-74 -47 Z" fill="url(#tile)" stroke="#5c4c50"/>
+      <path d="M-26 -45 L-4 -34 L-26 -23 L-48 -34 Z" fill="url(#tile)" stroke="#7c5c61"/>
+      <path d="M0 -32 L22 -21 L0 -10 L-22 -21 Z" fill="url(#tileHot)" stroke="#ffb0b3">
+        <animate attributeName="opacity" values=".55;1;.55" dur="2.8s" begin="-0.9s" repeatCount="indefinite"/>
+      </path>
+      <path d="M26 -19 L48 -8 L26 3 L4 -8 Z" fill="url(#tile)" stroke="#f04444" stroke-opacity=".8"/>
+      <path d="M52 -6 L74 5 L52 16 L30 5 Z" fill="url(#tile)" stroke="#7c5c61"/>
+      <path d="M78 7 L100 18 L78 29 L56 18 Z" fill="url(#tile)" stroke="#5c4c50"/>
+
+      <!-- Row 3 -->
+      <path d="M-78 -45 L-56 -34 L-78 -23 L-100 -34 Z" fill="url(#tile)" stroke="#5c4c50"/>
+      <path d="M-52 -32 L-30 -21 L-52 -10 L-74 -21 Z" fill="url(#tileHot)" stroke="#ff999c">
+        <animate attributeName="opacity" values=".4;1;.4" dur="2.8s" begin="-1.2s" repeatCount="indefinite"/>
+      </path>
+      <path d="M-26 -19 L-4 -8 L-26 3 L-48 -8 Z" fill="url(#tile)" stroke="#f04444" stroke-opacity=".75"/>
+      <path d="M0 -6 L22 5 L0 16 L-22 5 Z" fill="url(#tile)" stroke="#9e747a"/>
+      <path d="M26 7 L48 18 L26 29 L4 18 Z" fill="url(#tileHot)" stroke="#ff999c">
+        <animate attributeName="opacity" values=".35;1;.35" dur="2.8s" begin="-1.5s" repeatCount="indefinite"/>
+      </path>
+      <path d="M52 20 L74 31 L52 42 L30 31 Z" fill="url(#tile)" stroke="#5c4c50"/>
+
+      <!-- Row 4 (front) -->
+      <path d="M-78 -19 L-56 -8 L-78 3 L-100 -8 Z" fill="url(#tile)" stroke="#5c4c50"/>
+      <path d="M-52 -6 L-30 5 L-52 16 L-74 5 Z" fill="url(#tile)" stroke="#6d565b"/>
+      <path d="M-26 7 L-4 18 L-26 29 L-48 18 Z" fill="url(#tile)" stroke="#5c4c50"/>
+      <path d="M0 20 L22 31 L0 42 L-22 31 Z" fill="url(#tile)" stroke="#7c5c61"/>
+      <path d="M26 33 L48 44 L26 55 L4 44 Z" fill="url(#tile)" stroke="#5c4c50"/>
+
+      <!-- Elevated hero glass prism above center tile -->
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 -14;0 -22;0 -14" dur="3.6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+        <path d="M0 -42 L26 -29 L0 -16 L-26 -29 Z" fill="#fff" fill-opacity=".14" stroke="#f7f1f1" stroke-opacity=".85"/>
+        <path d="M-26 -29 L0 -16 V-5 L-26 -18 Z" fill="#ff5b60" fill-opacity=".28" stroke="#f04444"/>
+        <path d="M0 -16 L26 -29 V-18 L0 -5 Z" fill="#171316" fill-opacity=".68" stroke="#ff7378"/>
+      </g>
+
+      <!-- 45-degree elbow callout pins matching OFFSET UI motif -->
+      <g font-family="ui-monospace,monospace" font-size="8" letter-spacing="1">
+        <path d="M26 -34 L54 -62 H112" fill="none" stroke="#ff686d" stroke-opacity=".8"/>
+        <circle cx="26" cy="-34" r="2.4" fill="#fff"/>
+        <text x="58" y="-67" fill="#ff7a7f">SHADER · GLSL</text>
+
+        <path d="M-52 -21 L-86 -55 H-148" fill="none" stroke="#fff" stroke-opacity=".45"/>
+        <circle cx="-52" cy="-21" r="2.4" fill="#f04444"/>
+        <text x="-148" y="-60" fill="#d9cfd1">ISLAND · MOTION</text>
+
+        <path d="M26 18 L58 50 H126" fill="none" stroke="#ff686d" stroke-opacity=".75"/>
+        <circle cx="26" cy="18" r="2.4" fill="#ff7378"/>
+        <text x="62" y="45" fill="#c5b9bc">PLAYGROUND</text>
+      </g>
+
+      <!-- Crosshair reticles -->
+      <g fill="none" stroke="#f04444" stroke-opacity=".45">
+        <path d="M-162 -92 H-146 M-154 -100 V-84"/>
+        <path d="M146 72 H162 M154 64 V80"/>
+      </g>
+    </g>
+
+    <!-- Left typography block -->
+    <g font-family="ui-monospace,monospace">
+      <text x="28" y="34" fill="#ff686d" font-size="11" letter-spacing="2">PROJECT 03 / OPTICAL UI</text>
+      <text x="28" y="93" fill="#f7f1f1" font-family="Arial,sans-serif" font-size="42" font-weight="800">OFFSET<tspan fill="#f04444">UI</tspan></text>
+      <text x="30" y="120" fill="#c5b9bc" font-size="12">Living UI matrix &amp; isolated playground.</text>
+      <path d="M30 145H215" stroke="#f04444" stroke-width="2"/>
+      <text x="30" y="172" fill="#8d8083" font-size="10" letter-spacing="1.5">149 PRIMITIVES · SHADERS · TOKENS</text>
+      <text x="30" y="276" fill="#8d8083" font-size="10" letter-spacing="2">REACT 19 / THREE.JS / TAILWIND 4</text>
+      <text x="686" y="276" text-anchor="end" fill="#f04444" font-size="10">SOURCES : 73 AUDITED</text>
+    </g>
+
+    <!-- Diagonal sheen sweep -->
+    <g style="mix-blend-mode:screen">
+      <rect y="-10" width="90" height="330" fill="url(#shine)" transform="skewX(-20)" opacity=".9">
+        <animate attributeName="x" values="-160;880" dur="6.4s" begin="-2.2s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <!-- Horizontal scan line -->
+    <rect width="720" height="2" fill="url(#edge)" opacity=".5">
+      <animate attributeName="y" values="-4;310" dur="5.8s" begin="-2s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <rect x=".5" y=".5" width="719" height="309" rx="12" fill="none" stroke="#fff" stroke-opacity=".14"/>
+  <rect x=".5" y=".5" width="719" height="309" rx="12" fill="none" stroke="#ff5b60" stroke-width="2" stroke-linecap="round" stroke-dasharray="90 2060" pathLength="2060" opacity=".95">
+    <animate attributeName="stroke-dashoffset" values="0;-2060" dur="10s" repeatCount="indefinite"/>
+  </rect>
+</svg>
