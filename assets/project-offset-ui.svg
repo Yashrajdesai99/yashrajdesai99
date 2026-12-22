@@ -1,151 +1,486 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="310" viewBox="0 0 720 310" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="t d">
   <title id="t">OFFSET UI — living optical UI matrix and playground</title>
-  <desc id="d">An isometric beveled glass tile matrix with pulsing crimson wave ripples, 45-degree specimen callout pins, and dark laser-red styling matching the profile identity system.</desc>
+  <desc id="d">True 3D-projected 7x7 extruded beveled glass tile matrix with wave ripples, levitating prism centerpiece, and 45-degree specimen pins.</desc>
   <defs>
-    <linearGradient id="bg" x2="1" y2="1">
-      <stop stop-color="#171517"/>
-      <stop offset="1" stop-color="#08080a"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#191316"/>
+      <stop offset="46%" stop-color="#0d0b0e"/>
+      <stop offset="100%" stop-color="#060608"/>
     </linearGradient>
-    <linearGradient id="tile" x2="1" y2="1">
-      <stop stop-color="#2c262a"/>
-      <stop offset="1" stop-color="#121014"/>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff2e3d" stop-opacity="0.30"/>
+      <stop offset="48%" stop-color="#8b141e" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#08080a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="topRim" cx="18%" cy="0%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ruleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff3b47"/>
+      <stop offset="100%" stop-color="#ff3b47" stop-opacity="0.15"/>
     </linearGradient>
-    <linearGradient id="tileHot" x2="1" y2="1">
-      <stop stop-color="#ff6b70"/>
-      <stop offset="1" stop-color="#7c161d"/>
+    <linearGradient id="titleMetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="68%" stop-color="#ece4e6"/>
+      <stop offset="100%" stop-color="#9e9397"/>
     </linearGradient>
-    <linearGradient id="shine" x2="1">
-      <stop stop-color="#ff5b60" stop-opacity="0"/>
-      <stop offset=".5" stop-color="#ff8f93" stop-opacity=".22"/>
-      <stop offset="1" stop-color="#ff5b60" stop-opacity="0"/>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff6b70" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffd5d7" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#ff6b70" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="edge" x2="1">
-      <stop stop-color="#f04444" stop-opacity="0"/>
-      <stop offset=".5" stop-color="#ff7378"/>
-      <stop offset="1" stop-color="#f04444" stop-opacity="0"/>
+    <linearGradient id="scanEdge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f04444" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ff7a80" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#f04444" stop-opacity="0"/>
     </linearGradient>
-    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M28 0H0V28" fill="none" stroke="#fff" stroke-opacity=".04"/>
+    <linearGradient id="redSolid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff7d82"/>
+      <stop offset="50%" stop-color="#dc2635"/>
+      <stop offset="100%" stop-color="#5e0d15"/>
+    </linearGradient>
+    <linearGradient id="slabTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a3236"/>
+      <stop offset="100%" stop-color="#1a161a"/>
+    </linearGradient>
+    <linearGradient id="slabLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#231c20"/>
+      <stop offset="100%" stop-color="#100d10"/>
+    </linearGradient>
+    <linearGradient id="slabRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#151215"/>
+      <stop offset="100%" stop-color="#09080a"/>
+    </linearGradient>
+    <linearGradient id="leftMask" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#09080b" stop-opacity="0.92"/>
+      <stop offset="38%" stop-color="#09080b" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#09080b" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="microgrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity="0.036" stroke-width="1"/>
+      <circle cx="0" cy="0" r="0.8" fill="#fff" fill-opacity="0.08"/>
+      <animateTransform attributeName="patternTransform" type="translate" values="0 0;32 32" dur="14s" repeatCount="indefinite"/>
     </pattern>
-    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="11"/>
-    </filter>
-    <clipPath id="cardclip">
-      <rect width="720" height="310" rx="12"/>
-    </clipPath>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4.5"/></filter>
+    <clipPath id="frame"><rect width="960" height="420" rx="18"/></clipPath>
+    <style>
+      .pulse { animation: pulse 2.8s ease-in-out infinite; }
+      @keyframes pulse { 0%,100% { opacity: .45 } 50% { opacity: 1 } }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse { animation: none }
+      }
+    </style>
+    
+    <linearGradient id="prismTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="55%" stop-color="#ff9ea3" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ff3b47" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="prismLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff6b70" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#3c080e" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="prismRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a0a0f" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#0b090c" stop-opacity="0.95"/>
+    </linearGradient>
+    
   </defs>
 
-  <g clip-path="url(#cardclip)">
-    <rect width="720" height="310" rx="12" fill="url(#bg)"/>
-    <rect width="720" height="310" rx="12" fill="url(#grid)"/>
+  <g clip-path="url(#frame)">
+    <!-- Studio Obsidian Base -->
+    <rect width="960" height="420" fill="url(#bg)"/>
+    <rect width="960" height="420" fill="url(#microgrid)"/>
+    <rect width="960" height="420" fill="url(#topRim)"/>
 
-    <!-- Ambient glow beneath matrix -->
-    <ellipse cx="512" cy="156" rx="140" ry="68" fill="#f04444" opacity=".12" filter="url(#glow)"/>
+    <!-- Atmospheric Stage Lighting -->
+    <ellipse cx="684" cy="206" rx="260" ry="175" fill="url(#halo)">
+      <animate attributeName="opacity" values="0.72;1;0.72" dur="5.2s" repeatCount="indefinite"/>
+      <animate attributeName="rx" values="248;278;248" dur="5.2s" repeatCount="indefinite"/>
+    </ellipse>
 
-    <!-- Optical Glass Isometric Matrix -->
-    <g transform="translate(506 154)" stroke-width=".9">
-      <!-- Row 0 (back) -->
-      <path d="M0 -84 L22 -73 L0 -62 L-22 -73 Z" fill="url(#tile)" stroke="#5c4c50"/>
-      <path d="M26 -71 L48 -60 L26 -49 L4 -60 Z" fill="url(#tile)" stroke="#5c4c50"/>
-      <path d="M52 -58 L74 -47 L52 -36 L30 -47 Z" fill="url(#tile)" stroke="#5c4c50"/>
-      <path d="M78 -45 L100 -34 L78 -23 L56 -34 Z" fill="url(#tile)" stroke="#5c4c50"/>
+    <!-- Subtle Vertical Stage Divider -->
+    <line x1="418" y1="36" x2="418" y2="348" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="2 6"/>
 
-      <!-- Row 1 -->
-      <path d="M-26 -71 L-4 -60 L-26 -49 L-48 -60 Z" fill="url(#tile)" stroke="#5c4c50"/>
-      <path d="M0 -58 L22 -47 L0 -36 L-22 -47 Z" fill="url(#tile)" stroke="#7c5c61">
-        <animate attributeName="opacity" values=".7;1;.7" dur="2.8s" begin="-0.3s" repeatCount="indefinite"/>
-      </path>
-      <path d="M26 -45 L48 -34 L26 -23 L4 -34 Z" fill="url(#tileHot)" stroke="#ff999c">
-        <animate attributeName="opacity" values=".45;1;.45" dur="2.8s" begin="-0.6s" repeatCount="indefinite"/>
-      </path>
-      <path d="M52 -32 L74 -21 L52 -10 L30 -21 Z" fill="url(#tile)" stroke="#6d565b"/>
-      <path d="M78 -19 L100 -8 L78 3 L56 -8 Z" fill="url(#tile)" stroke="#5c4c50"/>
+    <!-- Floating Ember Field -->
+    <circle cx="531" cy="358" r="1.2" fill="#ff8d92" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="6.4s" begin="-5.6s" repeatCount="indefinite"/><animate attributeName="cy" values="358;313" dur="6.4s" begin="-5.6s" repeatCount="indefinite"/></circle>
+<circle cx="875" cy="199" r="2.3" fill="#ff6b70" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="6.4s" begin="-1.8s" repeatCount="indefinite"/><animate attributeName="cy" values="199;138" dur="6.4s" begin="-1.8s" repeatCount="indefinite"/></circle>
+<circle cx="668" cy="246" r="1.3" fill="#ffd5d7" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="8.3s" begin="-6.2s" repeatCount="indefinite"/><animate attributeName="cy" values="246;187" dur="8.3s" begin="-6.2s" repeatCount="indefinite"/></circle>
+<circle cx="647" cy="198" r="1.7" fill="#ff4752" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="5.3s" begin="-4.6s" repeatCount="indefinite"/><animate attributeName="cy" values="198;127" dur="5.3s" begin="-4.6s" repeatCount="indefinite"/></circle>
+<circle cx="651" cy="144" r="2.3" fill="#ff4752" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="7.6s" begin="-0.9s" repeatCount="indefinite"/><animate attributeName="cy" values="144;112" dur="7.6s" begin="-0.9s" repeatCount="indefinite"/></circle>
+<circle cx="608" cy="297" r="1.3" fill="#ffd5d7" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="5.8s" begin="-3.8s" repeatCount="indefinite"/><animate attributeName="cy" values="297;269" dur="5.8s" begin="-3.8s" repeatCount="indefinite"/></circle>
+<circle cx="758" cy="129" r="1.9" fill="#ff6b70" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="5.9s" begin="-3.7s" repeatCount="indefinite"/><animate attributeName="cy" values="129;99" dur="5.9s" begin="-3.7s" repeatCount="indefinite"/></circle>
+<circle cx="424" cy="111" r="1.0" fill="#ff4752" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="4.2s" begin="-1.7s" repeatCount="indefinite"/><animate attributeName="cy" values="111;63" dur="4.2s" begin="-1.7s" repeatCount="indefinite"/></circle>
+<circle cx="567" cy="133" r="1.8" fill="#ff4752" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="6.3s" begin="-3.0s" repeatCount="indefinite"/><animate attributeName="cy" values="133;81" dur="6.3s" begin="-3.0s" repeatCount="indefinite"/></circle>
+<circle cx="911" cy="267" r="2.0" fill="#ffd5d7" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="6.4s" begin="-0.1s" repeatCount="indefinite"/><animate attributeName="cy" values="267;220" dur="6.4s" begin="-0.1s" repeatCount="indefinite"/></circle>
+<circle cx="748" cy="220" r="1.1" fill="#ffd5d7" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="4.3s" begin="-2.3s" repeatCount="indefinite"/><animate attributeName="cy" values="220;177" dur="4.3s" begin="-2.3s" repeatCount="indefinite"/></circle>
+<circle cx="682" cy="118" r="2.2" fill="#ff4752" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="6.4s" begin="-4.4s" repeatCount="indefinite"/><animate attributeName="cy" values="118;51" dur="6.4s" begin="-4.4s" repeatCount="indefinite"/></circle>
+<circle cx="833" cy="178" r="1.5" fill="#ffd5d7" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="6.1s" begin="-2.9s" repeatCount="indefinite"/><animate attributeName="cy" values="178;118" dur="6.1s" begin="-2.9s" repeatCount="indefinite"/></circle>
+<circle cx="757" cy="45" r="2.0" fill="#ff6b70" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="7.9s" begin="-2.6s" repeatCount="indefinite"/><animate attributeName="cy" values="45;-3" dur="7.9s" begin="-2.6s" repeatCount="indefinite"/></circle>
+<circle cx="549" cy="198" r="1.8" fill="#ff4752" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="8.4s" begin="-1.4s" repeatCount="indefinite"/><animate attributeName="cy" values="198;152" dur="8.4s" begin="-1.4s" repeatCount="indefinite"/></circle>
+<circle cx="798" cy="257" r="2.2" fill="#ff6b70" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="8.5s" begin="-7.4s" repeatCount="indefinite"/><animate attributeName="cy" values="257;208" dur="8.5s" begin="-7.4s" repeatCount="indefinite"/></circle>
+<circle cx="373" cy="151" r="1.6" fill="#ff6b70" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="8.1s" begin="-0.6s" repeatCount="indefinite"/><animate attributeName="cy" values="151;106" dur="8.1s" begin="-0.6s" repeatCount="indefinite"/></circle>
+<circle cx="563" cy="131" r="1.2" fill="#ff6b70" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="4.5s" begin="-4.2s" repeatCount="indefinite"/><animate attributeName="cy" values="131;65" dur="4.5s" begin="-4.2s" repeatCount="indefinite"/></circle>
 
-      <!-- Row 2 (center spine) -->
-      <path d="M-52 -58 L-30 -47 L-52 -36 L-74 -47 Z" fill="url(#tile)" stroke="#5c4c50"/>
-      <path d="M-26 -45 L-4 -34 L-26 -23 L-48 -34 Z" fill="url(#tile)" stroke="#7c5c61"/>
-      <path d="M0 -32 L22 -21 L0 -10 L-22 -21 Z" fill="url(#tileHot)" stroke="#ffb0b3">
-        <animate attributeName="opacity" values=".55;1;.55" dur="2.8s" begin="-0.9s" repeatCount="indefinite"/>
-      </path>
-      <path d="M26 -19 L48 -8 L26 3 L4 -8 Z" fill="url(#tile)" stroke="#f04444" stroke-opacity=".8"/>
-      <path d="M52 -6 L74 5 L52 16 L30 5 Z" fill="url(#tile)" stroke="#7c5c61"/>
-      <path d="M78 7 L100 18 L78 29 L56 18 Z" fill="url(#tile)" stroke="#5c4c50"/>
-
-      <!-- Row 3 -->
-      <path d="M-78 -45 L-56 -34 L-78 -23 L-100 -34 Z" fill="url(#tile)" stroke="#5c4c50"/>
-      <path d="M-52 -32 L-30 -21 L-52 -10 L-74 -21 Z" fill="url(#tileHot)" stroke="#ff999c">
-        <animate attributeName="opacity" values=".4;1;.4" dur="2.8s" begin="-1.2s" repeatCount="indefinite"/>
-      </path>
-      <path d="M-26 -19 L-4 -8 L-26 3 L-48 -8 Z" fill="url(#tile)" stroke="#f04444" stroke-opacity=".75"/>
-      <path d="M0 -6 L22 5 L0 16 L-22 5 Z" fill="url(#tile)" stroke="#9e747a"/>
-      <path d="M26 7 L48 18 L26 29 L4 18 Z" fill="url(#tileHot)" stroke="#ff999c">
-        <animate attributeName="opacity" values=".35;1;.35" dur="2.8s" begin="-1.5s" repeatCount="indefinite"/>
-      </path>
-      <path d="M52 20 L74 31 L52 42 L30 31 Z" fill="url(#tile)" stroke="#5c4c50"/>
-
-      <!-- Row 4 (front) -->
-      <path d="M-78 -19 L-56 -8 L-78 3 L-100 -8 Z" fill="url(#tile)" stroke="#5c4c50"/>
-      <path d="M-52 -6 L-30 5 L-52 16 L-74 5 Z" fill="url(#tile)" stroke="#6d565b"/>
-      <path d="M-26 7 L-4 18 L-26 29 L-48 18 Z" fill="url(#tile)" stroke="#5c4c50"/>
-      <path d="M0 20 L22 31 L0 42 L-22 31 Z" fill="url(#tile)" stroke="#7c5c61"/>
-      <path d="M26 33 L48 44 L26 55 L4 44 Z" fill="url(#tile)" stroke="#5c4c50"/>
-
-      <!-- Elevated hero glass prism above center tile -->
-      <g>
-        <animateTransform attributeName="transform" type="translate" values="0 -14;0 -22;0 -14" dur="3.6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
-        <path d="M0 -42 L26 -29 L0 -16 L-26 -29 Z" fill="#fff" fill-opacity=".14" stroke="#f7f1f1" stroke-opacity=".85"/>
-        <path d="M-26 -29 L0 -16 V-5 L-26 -18 Z" fill="#ff5b60" fill-opacity=".28" stroke="#f04444"/>
-        <path d="M0 -16 L26 -29 V-18 L0 -5 Z" fill="#171316" fill-opacity=".68" stroke="#ff7378"/>
-      </g>
-
-      <!-- 45-degree elbow callout pins matching OFFSET UI motif -->
-      <g font-family="ui-monospace,monospace" font-size="8" letter-spacing="1">
-        <path d="M26 -34 L54 -62 H112" fill="none" stroke="#ff686d" stroke-opacity=".8"/>
-        <circle cx="26" cy="-34" r="2.4" fill="#fff"/>
-        <text x="58" y="-67" fill="#ff7a7f">SHADER · GLSL</text>
-
-        <path d="M-52 -21 L-86 -55 H-148" fill="none" stroke="#fff" stroke-opacity=".45"/>
-        <circle cx="-52" cy="-21" r="2.4" fill="#f04444"/>
-        <text x="-148" y="-60" fill="#d9cfd1">ISLAND · MOTION</text>
-
-        <path d="M26 18 L58 50 H126" fill="none" stroke="#ff686d" stroke-opacity=".75"/>
-        <circle cx="26" cy="18" r="2.4" fill="#ff7378"/>
-        <text x="62" y="45" fill="#c5b9bc">PLAYGROUND</text>
-      </g>
-
-      <!-- Crosshair reticles -->
-      <g fill="none" stroke="#f04444" stroke-opacity=".45">
-        <path d="M-162 -92 H-146 M-154 -100 V-84"/>
-        <path d="M146 72 H162 M154 64 V80"/>
-      </g>
+    <!-- Corner Micro Registration Marks -->
+    <g fill="none" stroke="#ff5b60" stroke-opacity="0.45" stroke-width="1.2">
+      <path d="M22 36V22H36 M938 36V22H924 M22 384V398H36 M938 384V398H924"/>
     </g>
 
-    <!-- Left typography block -->
-    <g font-family="ui-monospace,monospace">
-      <text x="28" y="34" fill="#ff686d" font-size="11" letter-spacing="2">PROJECT 03 / OPTICAL UI</text>
-      <text x="28" y="93" fill="#f7f1f1" font-family="Arial,sans-serif" font-size="42" font-weight="800">OFFSET<tspan fill="#f04444">UI</tspan></text>
-      <text x="30" y="120" fill="#c5b9bc" font-size="12">Living UI matrix &amp; isolated playground.</text>
-      <path d="M30 145H215" stroke="#f04444" stroke-width="2"/>
-      <text x="30" y="172" fill="#8d8083" font-size="10" letter-spacing="1.5">149 PRIMITIVES · SHADERS · TOKENS</text>
-      <text x="30" y="276" fill="#8d8083" font-size="10" letter-spacing="2">REACT 19 / THREE.JS / TAILWIND 4</text>
-      <text x="686" y="276" text-anchor="end" fill="#f04444" font-size="10">SOURCES : 73 AUDITED</text>
-    </g>
+    <!-- Right-Stage 3D Centerpiece -->
+    <ellipse cx="684" cy="254" rx="200" ry="62" fill="#ff2e3d" opacity="0.14" filter="url(#glow)"/>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-0.0s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="658.9,159.0 684.0,166.5 684.0,162.5 658.9,155.0" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="709.1,159.0 684.0,166.5 684.0,162.5 709.1,155.0" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="684.0,147.4 709.1,155.0 684.0,162.5 658.9,155.0" fill="#322a2e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-0.24s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="629.4,167.8 654.6,175.3 654.6,168.1 629.4,160.5" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="679.7,167.8 654.6,175.3 654.6,168.1 679.7,160.5" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="654.6,153.0 679.7,160.5 654.6,168.1 629.4,160.5" fill="#251f23" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-0.48s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="600.0,176.6 625.1,184.2 625.1,174.6 600.0,167.1" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="650.2,176.6 625.1,184.2 625.1,174.6 650.2,167.1" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="625.1,159.5 650.2,167.1 625.1,174.6 600.0,167.1" fill="#322a2e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-0.72s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="570.6,185.5 595.7,193.0 595.7,182.6 570.6,175.1" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="620.8,185.5 595.7,193.0 595.7,182.6 620.8,175.1" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="595.7,167.5 620.8,175.1 595.7,182.6 570.6,175.1" fill="#251f23" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-0.96s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="541.1,194.3 566.2,201.9 566.2,192.3 541.1,184.8" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="591.3,194.3 566.2,201.9 566.2,192.3 591.3,184.8" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="566.2,177.2 591.3,184.8 566.2,192.3 541.1,184.8" fill="#322a2e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-1.2s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="511.7,203.2 536.8,210.7 536.8,203.4 511.7,195.9" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="561.9,203.2 536.8,210.7 536.8,203.4 561.9,195.9" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="536.8,188.4 561.9,195.9 536.8,203.4 511.7,195.9" fill="#251f23" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-1.44s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="482.2,212.0 507.3,219.5 507.3,215.5 482.2,208.0" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="532.5,212.0 507.3,219.5 507.3,215.5 532.5,208.0" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="507.3,200.5 532.5,208.0 507.3,215.5 482.2,208.0" fill="#322a2e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-0.24s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="688.3,167.8 713.4,175.3 713.4,168.1 688.3,160.5" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="738.6,167.8 713.4,175.3 713.4,168.1 738.6,160.5" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="713.4,153.0 738.6,160.5 713.4,168.1 688.3,160.5" fill="#251f23" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-0.48s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="658.9,176.6 684.0,184.2 684.0,172.9 658.9,165.3" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="709.1,176.6 684.0,184.2 684.0,172.9 709.1,165.3" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="684.0,157.8 709.1,165.3 684.0,172.9 658.9,165.3" fill="#322a2e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-0.72s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="629.4,185.5 654.6,193.0 654.6,178.6 629.4,171.1" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="679.7,185.5 654.6,193.0 654.6,178.6 679.7,171.1" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="654.6,163.6 679.7,171.1 654.6,178.6 629.4,171.1" fill="#251f23" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-0.96s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="600.0,194.3 625.1,201.9 625.1,186.3 600.0,178.7" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="650.2,194.3 625.1,201.9 625.1,186.3 650.2,178.7" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="625.1,171.2 650.2,178.7 625.1,186.3 600.0,178.7" fill="#322a2e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-1.2s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="570.6,203.2 595.7,210.7 595.7,196.3 570.6,188.8" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="620.8,203.2 595.7,210.7 595.7,196.3 620.8,188.8" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="595.7,181.2 620.8,188.8 595.7,196.3 570.6,188.8" fill="#251f23" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-1.44s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="541.1,212.0 566.2,219.5 566.2,208.2 541.1,200.7" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="591.3,212.0 566.2,219.5 566.2,208.2 591.3,200.7" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="566.2,193.2 591.3,200.7 566.2,208.2 541.1,200.7" fill="#322a2e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-1.68s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="511.7,220.8 536.8,228.4 536.8,221.1 511.7,213.6" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="561.9,220.8 536.8,228.4 536.8,221.1 561.9,213.6" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="536.8,206.0 561.9,213.6 536.8,221.1 511.7,213.6" fill="#251f23" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-0.48s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="717.8,176.6 742.9,184.2 742.9,174.6 717.8,167.1" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="768.0,176.6 742.9,184.2 742.9,174.6 768.0,167.1" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="742.9,159.5 768.0,167.1 742.9,174.6 717.8,167.1" fill="#322a2e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-0.72s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="688.3,185.5 713.4,193.0 713.4,178.6 688.3,171.1" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="738.6,185.5 713.4,193.0 713.4,178.6 738.6,171.1" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="713.4,163.6 738.6,171.1 713.4,178.6 688.3,171.1" fill="#251f23" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-0.96s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="658.9,194.3 684.0,201.9 684.0,183.2 658.9,175.7" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="709.1,194.3 684.0,201.9 684.0,183.2 709.1,175.7" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="684.0,168.1 709.1,175.7 684.0,183.2 658.9,175.7" fill="#322a2e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0" dur="3.2s" begin="-1.2s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="629.4,203.2 654.6,210.7 654.6,189.9 629.4,182.4" fill="#5f131b" stroke="#ffb2b6" stroke-opacity="0.75" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="679.7,203.2 654.6,210.7 654.6,189.9 679.7,182.4" fill="#2c080d" stroke="#ffb2b6" stroke-opacity="0.75" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="654.6,174.8 679.7,182.4 654.6,189.9 629.4,182.4" fill="url(#redSolid)" stroke="#ffb2b6" stroke-opacity="0.75" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0" dur="3.2s" begin="-1.44s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="600.0,212.0 625.1,219.5 625.1,200.9 600.0,193.4" fill="#5f131b" stroke="#ffb2b6" stroke-opacity="0.75" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="650.2,212.0 625.1,219.5 625.1,200.9 650.2,193.4" fill="#2c080d" stroke="#ffb2b6" stroke-opacity="0.75" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="625.1,185.8 650.2,193.4 625.1,200.9 600.0,193.4" fill="url(#redSolid)" stroke="#ffb2b6" stroke-opacity="0.75" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-1.68s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="570.6,220.8 595.7,228.4 595.7,214.0 570.6,206.5" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="620.8,220.8 595.7,228.4 595.7,214.0 620.8,206.5" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="595.7,198.9 620.8,206.5 595.7,214.0 570.6,206.5" fill="#251f23" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-1.92s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="541.1,229.7 566.2,237.2 566.2,227.7 541.1,220.1" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="591.3,229.7 566.2,237.2 566.2,227.7 591.3,220.1" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="566.2,212.6 591.3,220.1 566.2,227.7 541.1,220.1" fill="#322a2e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-0.72s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="747.2,185.5 772.3,193.0 772.3,182.6 747.2,175.1" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="797.4,185.5 772.3,193.0 772.3,182.6 797.4,175.1" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="772.3,167.5 797.4,175.1 772.3,182.6 747.2,175.1" fill="#251f23" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-0.96s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="717.8,194.3 742.9,201.9 742.9,186.3 717.8,178.7" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="768.0,194.3 742.9,201.9 742.9,186.3 768.0,178.7" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="742.9,171.2 768.0,178.7 742.9,186.3 717.8,178.7" fill="#322a2e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0" dur="3.2s" begin="-1.2s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="688.3,203.2 713.4,210.7 713.4,189.9 688.3,182.4" fill="#5f131b" stroke="#ffb2b6" stroke-opacity="0.75" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="738.6,203.2 713.4,210.7 713.4,189.9 738.6,182.4" fill="#2c080d" stroke="#ffb2b6" stroke-opacity="0.75" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="713.4,174.8 738.6,182.4 713.4,189.9 688.3,182.4" fill="url(#redSolid)" stroke="#ffb2b6" stroke-opacity="0.75" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -14;0 0" dur="3.6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="658.9,168.0 684.0,175.5 684.0,153.5 658.9,146.0" fill="url(#prismLeft)" stroke="#ffe3e5" stroke-opacity="0.95" stroke-width="1.2" stroke-linejoin="round" />
+<polygon points="709.1,168.0 684.0,175.5 684.0,153.5 709.1,146.0" fill="url(#prismRight)" stroke="#ffe3e5" stroke-opacity="0.95" stroke-width="1.2" stroke-linejoin="round" />
+<polygon points="684.0,138.5 709.1,146.0 684.0,153.5 658.9,146.0" fill="url(#prismTop)" stroke="#ffe3e5" stroke-opacity="0.95" stroke-width="1.2" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0" dur="3.2s" begin="-1.68s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="629.4,220.8 654.6,228.4 654.6,207.6 629.4,200.0" fill="#5f131b" stroke="#ffb2b6" stroke-opacity="0.75" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="679.7,220.8 654.6,228.4 654.6,207.6 679.7,200.0" fill="#2c080d" stroke="#ffb2b6" stroke-opacity="0.75" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="654.6,192.5 679.7,200.0 654.6,207.6 629.4,200.0" fill="url(#redSolid)" stroke="#ffb2b6" stroke-opacity="0.75" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-1.92s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="600.0,229.7 625.1,237.2 625.1,221.6 600.0,214.1" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="650.2,229.7 625.1,237.2 625.1,221.6 650.2,214.1" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="625.1,206.5 650.2,214.1 625.1,221.6 600.0,214.1" fill="#322a2e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-2.16s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="570.6,238.5 595.7,246.1 595.7,235.7 570.6,228.1" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="620.8,238.5 595.7,246.1 595.7,235.7 620.8,228.1" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="595.7,220.6 620.8,228.1 595.7,235.7 570.6,228.1" fill="#251f23" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-0.96s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="776.7,194.3 801.8,201.9 801.8,192.3 776.7,184.8" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="826.9,194.3 801.8,201.9 801.8,192.3 826.9,184.8" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="801.8,177.2 826.9,184.8 801.8,192.3 776.7,184.8" fill="#322a2e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-1.2s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="747.2,203.2 772.3,210.7 772.3,196.3 747.2,188.8" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="797.4,203.2 772.3,210.7 772.3,196.3 797.4,188.8" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="772.3,181.2 797.4,188.8 772.3,196.3 747.2,188.8" fill="#251f23" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0" dur="3.2s" begin="-1.44s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="717.8,212.0 742.9,219.5 742.9,200.9 717.8,193.4" fill="#5f131b" stroke="#ffb2b6" stroke-opacity="0.75" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="768.0,212.0 742.9,219.5 742.9,200.9 768.0,193.4" fill="#2c080d" stroke="#ffb2b6" stroke-opacity="0.75" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="742.9,185.8 768.0,193.4 742.9,200.9 717.8,193.4" fill="url(#redSolid)" stroke="#ffb2b6" stroke-opacity="0.75" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0" dur="3.2s" begin="-1.68s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="688.3,220.8 713.4,228.4 713.4,207.6 688.3,200.0" fill="#5f131b" stroke="#ffb2b6" stroke-opacity="0.75" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="738.6,220.8 713.4,228.4 713.4,207.6 738.6,200.0" fill="#2c080d" stroke="#ffb2b6" stroke-opacity="0.75" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="713.4,192.5 738.6,200.0 713.4,207.6 688.3,200.0" fill="url(#redSolid)" stroke="#ffb2b6" stroke-opacity="0.75" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-1.92s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="658.9,229.7 684.0,237.2 684.0,218.6 658.9,211.0" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="709.1,229.7 684.0,237.2 684.0,218.6 709.1,211.0" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="684.0,203.5 709.1,211.0 684.0,218.6 658.9,211.0" fill="#322a2e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-2.16s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="629.4,238.5 654.6,246.1 654.6,231.7 629.4,224.1" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="679.7,238.5 654.6,246.1 654.6,231.7 679.7,224.1" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="654.6,216.6 679.7,224.1 654.6,231.7 629.4,224.1" fill="#251f23" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-2.4s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="600.0,247.4 625.1,254.9 625.1,245.3 600.0,237.8" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="650.2,247.4 625.1,254.9 625.1,245.3 650.2,237.8" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="625.1,230.3 650.2,237.8 625.1,245.3 600.0,237.8" fill="#322a2e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-1.2s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="806.1,203.2 831.2,210.7 831.2,203.4 806.1,195.9" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="856.3,203.2 831.2,210.7 831.2,203.4 856.3,195.9" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="831.2,188.4 856.3,195.9 831.2,203.4 806.1,195.9" fill="#251f23" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-1.44s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="776.7,212.0 801.8,219.5 801.8,208.2 776.7,200.7" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="826.9,212.0 801.8,219.5 801.8,208.2 826.9,200.7" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="801.8,193.2 826.9,200.7 801.8,208.2 776.7,200.7" fill="#322a2e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-1.68s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="747.2,220.8 772.3,228.4 772.3,214.0 747.2,206.5" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="797.4,220.8 772.3,228.4 772.3,214.0 797.4,206.5" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="772.3,198.9 797.4,206.5 772.3,214.0 747.2,206.5" fill="#251f23" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-1.92s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="717.8,229.7 742.9,237.2 742.9,221.6 717.8,214.1" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="768.0,229.7 742.9,237.2 742.9,221.6 768.0,214.1" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="742.9,206.5 768.0,214.1 742.9,221.6 717.8,214.1" fill="#322a2e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-2.16s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="688.3,238.5 713.4,246.1 713.4,231.7 688.3,224.1" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="738.6,238.5 713.4,246.1 713.4,231.7 738.6,224.1" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="713.4,216.6 738.6,224.1 713.4,231.7 688.3,224.1" fill="#251f23" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-2.4s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="658.9,247.4 684.0,254.9 684.0,243.6 658.9,236.1" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="709.1,247.4 684.0,254.9 684.0,243.6 709.1,236.1" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="684.0,228.5 709.1,236.1 684.0,243.6 658.9,236.1" fill="#322a2e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-2.64s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="629.4,256.2 654.6,263.7 654.6,256.5 629.4,248.9" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="679.7,256.2 654.6,263.7 654.6,256.5 679.7,248.9" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="654.6,241.4 679.7,248.9 654.6,256.5 629.4,248.9" fill="#251f23" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-1.44s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="835.5,212.0 860.7,219.5 860.7,215.5 835.5,208.0" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="885.8,212.0 860.7,219.5 860.7,215.5 885.8,208.0" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="860.7,200.5 885.8,208.0 860.7,215.5 835.5,208.0" fill="#322a2e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-1.68s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="806.1,220.8 831.2,228.4 831.2,221.1 806.1,213.6" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="856.3,220.8 831.2,228.4 831.2,221.1 856.3,213.6" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="831.2,206.0 856.3,213.6 831.2,221.1 806.1,213.6" fill="#251f23" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-1.92s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="776.7,229.7 801.8,237.2 801.8,227.7 776.7,220.1" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="826.9,229.7 801.8,237.2 801.8,227.7 826.9,220.1" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="801.8,212.6 826.9,220.1 801.8,227.7 776.7,220.1" fill="#322a2e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-2.16s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="747.2,238.5 772.3,246.1 772.3,235.7 747.2,228.1" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="797.4,238.5 772.3,246.1 772.3,235.7 797.4,228.1" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="772.3,220.6 797.4,228.1 772.3,235.7 747.2,228.1" fill="#251f23" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-2.4s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="717.8,247.4 742.9,254.9 742.9,245.3 717.8,237.8" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="768.0,247.4 742.9,254.9 742.9,245.3 768.0,237.8" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="742.9,230.3 768.0,237.8 742.9,245.3 717.8,237.8" fill="#322a2e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-2.64s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="688.3,256.2 713.4,263.7 713.4,256.5 688.3,248.9" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="738.6,256.2 713.4,263.7 713.4,256.5 738.6,248.9" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="713.4,241.4 738.6,248.9 713.4,256.5 688.3,248.9" fill="#251f23" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
+<g>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" begin="-2.88s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+                  <polygon points="658.9,265.0 684.0,272.6 684.0,268.6 658.9,261.0" fill="#1a1518" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="709.1,265.0 684.0,272.6 684.0,268.6 709.1,261.0" fill="#0f0d10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+<polygon points="684.0,253.5 709.1,261.0 684.0,268.6 658.9,261.0" fill="#322a2e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round" />
+                </g>
 
-    <!-- Diagonal sheen sweep -->
-    <g style="mix-blend-mode:screen">
-      <rect y="-10" width="90" height="330" fill="url(#shine)" transform="skewX(-20)" opacity=".9">
-        <animate attributeName="x" values="-160;880" dur="6.4s" begin="-2.2s" repeatCount="indefinite"/>
+    <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1.2">
+      <path d="M684 148 L762 70 H912" fill="none" stroke="#ff6b70" stroke-opacity="0.85" stroke-width="1.1"/>
+      <circle cx="684" cy="148" r="3.2" fill="#ffffff" stroke="#ff3b47" stroke-width="1.2"/>
+      <text x="912" y="63" text-anchor="end" fill="#ff9ea3">OPTICAL PRISM · GLSL</text>
+
+      <path d="M622 200 L574 152 H446" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1"/>
+      <circle cx="622" cy="200" r="3" fill="#ff3b47"/>
+      <text x="446" y="145" fill="#e2d9dc">DYNAMIC ISLAND</text>
+
+      <path d="M742 238 L794 290 H912" fill="none" stroke="#ff6b70" stroke-opacity="0.72" stroke-width="1"/>
+      <circle cx="742" cy="238" r="3" fill="#ff7378"/>
+      <text x="912" y="305" text-anchor="end" fill="#d8ced1">ISOLATED PLAYGROUND</text>
+    </g>
+    
+
+    <!-- Subtle Left-Zone Readability Veil -->
+    <rect x="0" y="0" width="520" height="420" fill="url(#leftMask)" pointer-events="none"/>
+
+    <!-- Editorial HUD & Typography -->
+    
+    <!-- Editorial Left Zone -->
+    <g><circle cx="48" cy="48" r="3.5" fill="#ff3b47"/><circle cx="48" cy="48" r="3.5" fill="none" stroke="#ff3b47" stroke-width="1.2"><animate attributeName="r" values="3.5;10" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.85;0" dur="2.4s" repeatCount="indefinite"/></circle><text x="62" y="52" fill="#ff6d73" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="2.4">03 // OPTICAL UI × WEBGL</text></g>
+    <text x="42" y="124" fill="url(#titleMetal)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="50" font-weight="800" letter-spacing="-1.5">OFFSET<tspan fill="#ff3b47">UI</tspan></text>
+    <text x="42" y="160" fill="#beb5b8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="400">Living optical UI resource library, isolated</text><text x="42" y="181" fill="#beb5b8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="400">component playground &amp; shader exhibition.</text>
+    <line x1="42" y1="218" x2="210" y2="218" stroke="url(#ruleGrad)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="218" y1="218" x2="364" y2="218" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1"/>
+    <g transform="translate(42 244)"><rect width="119" height="24" rx="12" fill="rgba(240,68,68,0.13)" stroke="rgba(255,91,96,0.48)" stroke-width="1"/><text x="59.5" y="15.5" text-anchor="middle" fill="#ff9196" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.2" letter-spacing="0.9">149 PRIMITIVES</text></g><g transform="translate(169 244)"><rect width="92" height="24" rx="12" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/><text x="46.0" y="15.5" text-anchor="middle" fill="#d7ced1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.2" letter-spacing="0.9">73 SOURCES</text></g><g transform="translate(269 244)"><rect width="85" height="24" rx="12" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/><text x="42.5" y="15.5" text-anchor="middle" fill="#d7ced1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.2" letter-spacing="0.9">MIT + A–D</text></g>
+
+    <!-- Bottom HUD Bar -->
+    <line x1="42" y1="366" x2="918" y2="366" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"/>
+    <text x="42" y="392" fill="#8f8589" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" letter-spacing="2">REACT 19  ·  TYPESCRIPT  ·  THREE.JS  ·  TAILWIND 4</text>
+    <g>
+      <circle cx="763.5" cy="388.5" r="3.2" fill="#ff3b47">
+        <animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="918" y="392" text-anchor="end" fill="#ff7379" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" letter-spacing="1.4">MATRIX · VERIFIED</text>
+    </g>
+    
+
+    <!-- Specular Glass Sweep -->
+    <g style="mix-blend-mode:screen" opacity="0.85">
+      <rect y="-20" width="120" height="460" fill="url(#shine)" transform="skewX(-22)">
+        <animate attributeName="x" values="-220;1220" dur="7.5s" begin="-2.6s" repeatCount="indefinite"/>
       </rect>
     </g>
 
-    <!-- Horizontal scan line -->
-    <rect width="720" height="2" fill="url(#edge)" opacity=".5">
-      <animate attributeName="y" values="-4;310" dur="5.8s" begin="-2s" repeatCount="indefinite"/>
+    <!-- Horizontal Laser Scan -->
+    <rect x="0" width="960" height="1.5" fill="url(#scanEdge)" opacity="0.28">
+      <animate attributeName="y" values="-6;426" dur="6.2s" begin="-2.6s" repeatCount="indefinite"/>
     </rect>
   </g>
 
-  <rect x=".5" y=".5" width="719" height="309" rx="12" fill="none" stroke="#fff" stroke-opacity=".14"/>
-  <rect x=".5" y=".5" width="719" height="309" rx="12" fill="none" stroke="#ff5b60" stroke-width="2" stroke-linecap="round" stroke-dasharray="90 2060" pathLength="2060" opacity=".95">
-    <animate attributeName="stroke-dashoffset" values="0;-2060" dur="10s" repeatCount="indefinite"/>
+  <!-- Crisp Glass Perimeter + Animated Laser Comet -->
+  <rect x="0.75" y="0.75" width="958.5" height="418.5" rx="17.5" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="958.5" height="418.5" rx="17.5" fill="none" stroke="#ff525a" stroke-width="2" stroke-linecap="round" stroke-dasharray="140 2725" pathLength="2725" opacity="0.92">
+    <animate attributeName="stroke-dashoffset" values="0;-2725" dur="9.4s" repeatCount="indefinite"/>
   </rect>
 </svg>

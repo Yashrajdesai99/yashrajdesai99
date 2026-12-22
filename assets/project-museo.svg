@@ -1,156 +1,299 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="310" viewBox="0 0 720 310" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="t d">
   <title id="t">MUSEO — 3D digital museum of deep time</title>
-  <desc id="d">A planetary Time Machine observatory featuring a wireframe Earth globe with rotating armillary calibration rings, orbiting Moon, geological epoch ticker, and laser-red accents.</desc>
+  <desc id="d">Real 3D-projected Earth globe with rotating calibrated armillary rings, orbiting shaded Moon, magma tectonic seams, and deep-time scale.</desc>
   <defs>
-    <linearGradient id="bg" x2="1" y2="1">
-      <stop stop-color="#181719"/>
-      <stop offset="1" stop-color="#09090b"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#191316"/>
+      <stop offset="46%" stop-color="#0d0b0e"/>
+      <stop offset="100%" stop-color="#060608"/>
     </linearGradient>
-    <radialGradient id="planet" cx="38%" cy="34%" r="65%">
-      <stop stop-color="#3a2f32"/>
-      <stop offset=".55" stop-color="#1c1619"/>
-      <stop offset="1" stop-color="#0a090c"/>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff2e3d" stop-opacity="0.30"/>
+      <stop offset="48%" stop-color="#8b141e" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#08080a" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="shine" x2="1">
-      <stop stop-color="#ff5b60" stop-opacity="0"/>
-      <stop offset=".5" stop-color="#ff8f93" stop-opacity=".22"/>
-      <stop offset="1" stop-color="#ff5b60" stop-opacity="0"/>
+    <radialGradient id="topRim" cx="18%" cy="0%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ruleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff3b47"/>
+      <stop offset="100%" stop-color="#ff3b47" stop-opacity="0.15"/>
     </linearGradient>
-    <linearGradient id="edge" x2="1">
-      <stop stop-color="#f04444" stop-opacity="0"/>
-      <stop offset=".5" stop-color="#ff7378"/>
-      <stop offset="1" stop-color="#f04444" stop-opacity="0"/>
+    <linearGradient id="titleMetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="68%" stop-color="#ece4e6"/>
+      <stop offset="100%" stop-color="#9e9397"/>
     </linearGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".035"/>
-      <circle cx="16" cy="16" r=".8" fill="#fff" fill-opacity=".08"/>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff6b70" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffd5d7" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#ff6b70" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="scanEdge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f04444" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ff7a80" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#f04444" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="redSolid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff7d82"/>
+      <stop offset="50%" stop-color="#dc2635"/>
+      <stop offset="100%" stop-color="#5e0d15"/>
+    </linearGradient>
+    <linearGradient id="slabTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a3236"/>
+      <stop offset="100%" stop-color="#1a161a"/>
+    </linearGradient>
+    <linearGradient id="slabLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#231c20"/>
+      <stop offset="100%" stop-color="#100d10"/>
+    </linearGradient>
+    <linearGradient id="slabRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#151215"/>
+      <stop offset="100%" stop-color="#09080a"/>
+    </linearGradient>
+    <linearGradient id="leftMask" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#09080b" stop-opacity="0.92"/>
+      <stop offset="38%" stop-color="#09080b" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#09080b" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="microgrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity="0.036" stroke-width="1"/>
+      <circle cx="0" cy="0" r="0.8" fill="#fff" fill-opacity="0.08"/>
+      <animateTransform attributeName="patternTransform" type="translate" values="0 0;32 32" dur="14s" repeatCount="indefinite"/>
     </pattern>
-    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="12"/>
-    </filter>
-    <clipPath id="cardclip">
-      <rect width="720" height="310" rx="12"/>
-    </clipPath>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4.5"/></filter>
+    <clipPath id="frame"><rect width="960" height="420" rx="18"/></clipPath>
     <style>
-      .twinkle { animation: twinkle 2.6s ease-in-out infinite; }
-      @keyframes twinkle { 0%,100% { opacity: .25 } 50% { opacity: .95 } }
-      @media (prefers-reduced-motion: reduce) { .twinkle { animation: none } }
+      .pulse { animation: pulse 2.8s ease-in-out infinite; }
+      @keyframes pulse { 0%,100% { opacity: .45 } 50% { opacity: 1 } }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse { animation: none }
+      }
     </style>
+    
+    <clipPath id="planetClip"><circle cx="682" cy="182" r="92"/></clipPath>
+    <radialGradient id="globeBody" cx="34%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#4e4044"/>
+      <stop offset="42%" stop-color="#221b1e"/>
+      <stop offset="82%" stop-color="#0e0c0f"/>
+      <stop offset="100%" stop-color="#070608"/>
+    </radialGradient>
+    <radialGradient id="atmoHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="62%" stop-color="#ff3b47" stop-opacity="0.24"/>
+      <stop offset="88%" stop-color="#ff6b70" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#08080a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="planetSpec" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moonShade" cx="32%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#fff8f8"/>
+      <stop offset="60%" stop-color="#aba0a3"/>
+      <stop offset="100%" stop-color="#362e31"/>
+    </radialGradient>
+    
   </defs>
 
-  <g clip-path="url(#cardclip)">
-    <rect width="720" height="310" rx="12" fill="url(#bg)"/>
-    <rect width="720" height="310" rx="12" fill="url(#grid)"/>
+  <g clip-path="url(#frame)">
+    <!-- Studio Obsidian Base -->
+    <rect width="960" height="420" fill="url(#bg)"/>
+    <rect width="960" height="420" fill="url(#microgrid)"/>
+    <rect width="960" height="420" fill="url(#topRim)"/>
 
-    <!-- Starfield -->
-    <g fill="#fff">
-      <circle cx="362" cy="54" r="1" class="twinkle"/>
-      <circle cx="428" cy="36" r="1.2" opacity=".5"/>
-      <circle cx="628" cy="48" r="1.1" class="twinkle" style="animation-delay:-1s"/>
-      <circle cx="662" cy="112" r=".9" opacity=".55"/>
-      <circle cx="352" cy="212" r="1.1" opacity=".4"/>
-      <circle cx="648" cy="222" r="1.2" class="twinkle" style="animation-delay:-1.7s"/>
-      <circle cx="404" cy="240" r=".8" opacity=".45"/>
-      <circle cx="590" cy="246" r=".9" opacity=".5"/>
+    <!-- Atmospheric Stage Lighting -->
+    <ellipse cx="682" cy="182" rx="250" ry="180" fill="url(#halo)">
+      <animate attributeName="opacity" values="0.72;1;0.72" dur="5.2s" repeatCount="indefinite"/>
+      <animate attributeName="rx" values="238;268;238" dur="5.2s" repeatCount="indefinite"/>
+    </ellipse>
+
+    <!-- Subtle Vertical Stage Divider -->
+    <line x1="418" y1="36" x2="418" y2="348" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="2 6"/>
+
+    <!-- Floating Ember Field -->
+    <circle cx="503" cy="159" r="0.9" fill="#ff4752" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="5.0s" begin="-0.6s" repeatCount="indefinite"/><animate attributeName="cy" values="159;103" dur="5.0s" begin="-0.6s" repeatCount="indefinite"/></circle>
+<circle cx="441" cy="153" r="1.3" fill="#ffd5d7" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="5.7s" begin="-3.4s" repeatCount="indefinite"/><animate attributeName="cy" values="153;122" dur="5.7s" begin="-3.4s" repeatCount="indefinite"/></circle>
+<circle cx="409" cy="330" r="2.1" fill="#ff8d92" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="5.4s" begin="-2.3s" repeatCount="indefinite"/><animate attributeName="cy" values="330;265" dur="5.4s" begin="-2.3s" repeatCount="indefinite"/></circle>
+<circle cx="474" cy="333" r="1.6" fill="#ff4752" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="4.5s" begin="-1.5s" repeatCount="indefinite"/><animate attributeName="cy" values="333;269" dur="4.5s" begin="-1.5s" repeatCount="indefinite"/></circle>
+<circle cx="624" cy="129" r="2.2" fill="#ff8d92" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="8.3s" begin="-7.2s" repeatCount="indefinite"/><animate attributeName="cy" values="129;82" dur="8.3s" begin="-7.2s" repeatCount="indefinite"/></circle>
+<circle cx="646" cy="173" r="1.8" fill="#ff6b70" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="6.2s" begin="-2.1s" repeatCount="indefinite"/><animate attributeName="cy" values="173;134" dur="6.2s" begin="-2.1s" repeatCount="indefinite"/></circle>
+<circle cx="789" cy="163" r="1.6" fill="#ff8d92" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="8.3s" begin="-3.3s" repeatCount="indefinite"/><animate attributeName="cy" values="163;102" dur="8.3s" begin="-3.3s" repeatCount="indefinite"/></circle>
+<circle cx="674" cy="323" r="1.4" fill="#ffd5d7" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="4.3s" begin="-2.5s" repeatCount="indefinite"/><animate attributeName="cy" values="323;258" dur="4.3s" begin="-2.5s" repeatCount="indefinite"/></circle>
+<circle cx="900" cy="253" r="1.0" fill="#ffd5d7" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="5.8s" begin="-2.5s" repeatCount="indefinite"/><animate attributeName="cy" values="253;197" dur="5.8s" begin="-2.5s" repeatCount="indefinite"/></circle>
+<circle cx="419" cy="135" r="1.6" fill="#ff8d92" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="4.2s" begin="-1.9s" repeatCount="indefinite"/><animate attributeName="cy" values="135;82" dur="4.2s" begin="-1.9s" repeatCount="indefinite"/></circle>
+<circle cx="535" cy="50" r="1.7" fill="#ff8d92" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="5.0s" begin="-4.5s" repeatCount="indefinite"/><animate attributeName="cy" values="50;0" dur="5.0s" begin="-4.5s" repeatCount="indefinite"/></circle>
+<circle cx="814" cy="53" r="1.0" fill="#ff8d92" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="7.9s" begin="-5.1s" repeatCount="indefinite"/><animate attributeName="cy" values="53;17" dur="7.9s" begin="-5.1s" repeatCount="indefinite"/></circle>
+<circle cx="463" cy="61" r="1.2" fill="#ffd5d7" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="8.0s" begin="-7.4s" repeatCount="indefinite"/><animate attributeName="cy" values="61;26" dur="8.0s" begin="-7.4s" repeatCount="indefinite"/></circle>
+<circle cx="404" cy="96" r="1.6" fill="#ffd5d7" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="4.8s" begin="-1.4s" repeatCount="indefinite"/><animate attributeName="cy" values="96;35" dur="4.8s" begin="-1.4s" repeatCount="indefinite"/></circle>
+<circle cx="847" cy="68" r="1.8" fill="#ff4752" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="8.6s" begin="-1.0s" repeatCount="indefinite"/><animate attributeName="cy" values="68;18" dur="8.6s" begin="-1.0s" repeatCount="indefinite"/></circle>
+<circle cx="482" cy="44" r="1.2" fill="#ff8d92" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="7.1s" begin="-2.4s" repeatCount="indefinite"/><animate attributeName="cy" values="44;-6" dur="7.1s" begin="-2.4s" repeatCount="indefinite"/></circle>
+<circle cx="804" cy="172" r="1.1" fill="#ff6b70" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="8.6s" begin="-3.0s" repeatCount="indefinite"/><animate attributeName="cy" values="172;140" dur="8.6s" begin="-3.0s" repeatCount="indefinite"/></circle>
+<circle cx="581" cy="308" r="1.3" fill="#ff6b70" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="5.0s" begin="-1.4s" repeatCount="indefinite"/><animate attributeName="cy" values="308;276" dur="5.0s" begin="-1.4s" repeatCount="indefinite"/></circle>
+
+    <!-- Corner Micro Registration Marks -->
+    <g fill="none" stroke="#ff5b60" stroke-opacity="0.45" stroke-width="1.2">
+      <path d="M22 36V22H36 M938 36V22H924 M22 384V398H36 M938 384V398H924"/>
     </g>
 
-    <!-- Orbital Observatory Glow -->
-    <circle cx="516" cy="146" r="88" fill="#f04444" opacity=".14" filter="url(#glow)"/>
+    <!-- Right-Stage 3D Centerpiece -->
+    <circle cx="920" cy="95" r="0.9" fill="#f5ecee" opacity="0.52"/>
+<circle cx="789" cy="85" r="1.4" fill="#f5ecee" opacity="0.73"/>
+<circle cx="470" cy="142" r="0.9" fill="#f5ecee" opacity="0.84" class="pulse"/>
+<circle cx="521" cy="306" r="1.4" fill="#f5ecee" opacity="0.67"/>
+<circle cx="454" cy="319" r="1.6" fill="#f5ecee" opacity="0.44"/>
+<circle cx="527" cy="116" r="1.5" fill="#f5ecee" opacity="0.81"/>
+<circle cx="826" cy="313" r="0.7" fill="#f5ecee" opacity="0.45" class="pulse"/>
+<circle cx="524" cy="225" r="0.9" fill="#f5ecee" opacity="0.82"/>
+<circle cx="763" cy="287" r="0.8" fill="#f5ecee" opacity="0.65"/>
+<circle cx="524" cy="245" r="0.7" fill="#f5ecee" opacity="0.27"/>
+<circle cx="903" cy="152" r="1.2" fill="#f5ecee" opacity="0.5"/>
+<circle cx="768" cy="118" r="0.9" fill="#f5ecee" opacity="0.6"/>
+<circle cx="582" cy="318" r="1.3" fill="#f5ecee" opacity="0.51"/>
+<circle cx="774" cy="294" r="1.1" fill="#f5ecee" opacity="0.52" class="pulse"/>
+<circle cx="480" cy="245" r="1.5" fill="#f5ecee" opacity="0.75" class="pulse"/>
+<circle cx="530" cy="286" r="0.9" fill="#f5ecee" opacity="0.53" class="pulse"/>
+<circle cx="529" cy="111" r="0.6" fill="#f5ecee" opacity="0.36"/>
+<circle cx="895" cy="206" r="1.3" fill="#f5ecee" opacity="0.29"/>
+<circle cx="498" cy="127" r="1.3" fill="#f5ecee" opacity="0.37" class="pulse"/>
+<circle cx="492" cy="99" r="1.6" fill="#f5ecee" opacity="0.76"/>
+<circle cx="685" cy="292" r="0.7" fill="#f5ecee" opacity="0.66" class="pulse"/>
+<circle cx="869" cy="266" r="1.1" fill="#f5ecee" opacity="0.68" class="pulse"/>
+<circle cx="918" cy="80" r="1.5" fill="#f5ecee" opacity="0.82"/>
+<circle cx="439" cy="119" r="1.2" fill="#f5ecee" opacity="0.45"/>
+<circle cx="517" cy="329" r="1.1" fill="#f5ecee" opacity="0.28" class="pulse"/>
+<circle cx="925" cy="121" r="1.0" fill="#f5ecee" opacity="0.38" class="pulse"/>
+<circle cx="560" cy="273" r="1.6" fill="#f5ecee" opacity="0.42" class="pulse"/>
+<circle cx="479" cy="321" r="1.1" fill="#f5ecee" opacity="0.46" class="pulse"/>
+<circle cx="806" cy="292" r="1.5" fill="#f5ecee" opacity="0.48" class="pulse"/>
+<circle cx="864" cy="343" r="0.6" fill="#f5ecee" opacity="0.54" class="pulse"/>
+<circle cx="625" cy="49" r="1.4" fill="#f5ecee" opacity="0.53"/>
+<circle cx="557" cy="142" r="0.7" fill="#f5ecee" opacity="0.81"/>
+<circle cx="922" cy="187" r="0.7" fill="#f5ecee" opacity="0.61"/>
+<circle cx="451" cy="273" r="1.4" fill="#f5ecee" opacity="0.71" class="pulse"/>
+<circle cx="540" cy="255" r="1.5" fill="#f5ecee" opacity="0.57" class="pulse"/>
+<circle cx="501" cy="205" r="1.0" fill="#f5ecee" opacity="0.74"/>
+<circle cx="434" cy="218" r="1.3" fill="#f5ecee" opacity="0.76" class="pulse"/>
+<circle cx="918" cy="341" r="1.2" fill="#f5ecee" opacity="0.76"/>
+<circle cx="572" cy="293" r="0.8" fill="#f5ecee" opacity="0.56"/>
+<circle cx="786" cy="279" r="1.5" fill="#f5ecee" opacity="0.36"/>
+<circle cx="819" cy="63" r="1.0" fill="#f5ecee" opacity="0.37"/>
 
-    <!-- Planetary Time Machine Assembly -->
-    <g transform="translate(516 146)">
-      <!-- Outer calibrated armillary ring -->
+    <g transform="translate(682 182)">
+      <g transform="rotate(-19)">
+        <ellipse rx="176" ry="52" fill="none" stroke="#ff525a" stroke-opacity="0.22" stroke-width="1.2"/>
+        <ellipse rx="176" ry="52" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-dasharray="2 7"/>
+      </g>
+      <g transform="rotate(26)">
+        <ellipse rx="142" ry="44" fill="none" stroke="#ffb4b7" stroke-opacity="0.16" stroke-dasharray="6 8"/>
+      </g>
+      <!-- Outer calibrated armillary brass/slate ring -->
       <g>
-        <animateTransform attributeName="transform" type="rotate" values="0;360" dur="34s" repeatCount="indefinite"/>
-        <circle r="102" fill="none" stroke="#fff" stroke-opacity=".16" stroke-dasharray="3 7"/>
-        <path d="M-102 -8 V8 M102 -8 V8 M-8 -102 H8 M-8 102 H8" stroke="#f04444" stroke-width="1.6"/>
-        <circle cx="102" cy="0" r="2.6" fill="#ff7378"/>
+        <animateTransform attributeName="transform" type="rotate" values="0;360" dur="42s" repeatCount="indefinite"/>
+        <circle r="126" fill="none" stroke="#ffffff" stroke-opacity="0.15" stroke-width="1" stroke-dasharray="2 6"/>
+        <circle r="134" fill="none" stroke="#ff4752" stroke-opacity="0.22" stroke-width="0.9"/>
+        <line x1="124.0" y1="0.0" x2="138.0" y2="0.0" stroke="#ff4752" stroke-opacity="0.95" stroke-width="2"/><line x1="119.8" y1="32.1" x2="126.5" y2="33.9" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9"/><line x1="107.4" y1="62.0" x2="113.4" y2="65.5" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9"/><line x1="87.7" y1="87.7" x2="92.6" y2="92.6" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9"/><line x1="62.0" y1="107.4" x2="65.5" y2="113.4" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9"/><line x1="32.1" y1="119.8" x2="33.9" y2="126.5" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9"/><line x1="0.0" y1="124.0" x2="0.0" y2="138.0" stroke="#ff4752" stroke-opacity="0.95" stroke-width="2"/><line x1="-32.1" y1="119.8" x2="-33.9" y2="126.5" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9"/><line x1="-62.0" y1="107.4" x2="-65.5" y2="113.4" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9"/><line x1="-87.7" y1="87.7" x2="-92.6" y2="92.6" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9"/><line x1="-107.4" y1="62.0" x2="-113.4" y2="65.5" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9"/><line x1="-119.8" y1="32.1" x2="-126.5" y2="33.9" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9"/><line x1="-124.0" y1="0.0" x2="-138.0" y2="0.0" stroke="#ff4752" stroke-opacity="0.95" stroke-width="2"/><line x1="-119.8" y1="-32.1" x2="-126.5" y2="-33.9" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9"/><line x1="-107.4" y1="-62.0" x2="-113.4" y2="-65.5" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9"/><line x1="-87.7" y1="-87.7" x2="-92.6" y2="-92.6" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9"/><line x1="-62.0" y1="-107.4" x2="-65.5" y2="-113.4" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9"/><line x1="-32.1" y1="-119.8" x2="-33.9" y2="-126.5" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9"/><line x1="-0.0" y1="-124.0" x2="-0.0" y2="-138.0" stroke="#ff4752" stroke-opacity="0.95" stroke-width="2"/><line x1="32.1" y1="-119.8" x2="33.9" y2="-126.5" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9"/><line x1="62.0" y1="-107.4" x2="65.5" y2="-113.4" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9"/><line x1="87.7" y1="-87.7" x2="92.6" y2="-92.6" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9"/><line x1="107.4" y1="-62.0" x2="113.4" y2="-65.5" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9"/><line x1="119.8" y1="-32.1" x2="126.5" y2="-33.9" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9"/>
       </g>
+    </g>
+    
+<circle cx="682" cy="182" r="110" fill="url(#atmoHalo)"/>
+<circle cx="682" cy="182" r="92" fill="url(#globeBody)" stroke="#9a7a80" stroke-opacity="0.65" stroke-width="1.2"/>
+<g clip-path="url(#planetClip)">
+<path d="M655.0 269.9 L659.0 270.9 L663.3 271.8 L667.8 272.5 L672.4 273.0 L677.2 273.3 L682.0 273.4 L686.8 273.3 L691.6 273.0 L696.2 272.5 L700.7 271.8 L705.0 270.9 L709.0 269.9 M606.2 234.0 L609.2 237.1 L613.0 240.0 L617.5 242.8 L622.8 245.4 L628.7 247.7 L635.2 249.8 L642.2 251.6 L649.6 253.1 L657.4 254.3 L665.4 255.2 L673.7 255.7 L682.0 255.9 L690.3 255.7 L698.6 255.2 L706.6 254.3 L714.4 253.1 L721.8 251.6 L728.8 249.8 L735.3 247.7 L741.2 245.4 L746.5 242.8 L751.0 240.0 L754.8 237.1 L757.8 234.0 M590.0 182.0 L590.5 185.8 L592.0 189.6 L594.5 193.3 L598.0 196.9 L602.3 200.3 L607.6 203.5 L613.6 206.4 L620.4 209.2 L627.9 211.6 L636.0 213.6 L644.6 215.4 L653.6 216.7 L662.9 217.7 L672.4 218.3 L682.0 218.5 L691.6 218.3 L701.1 217.7 L710.4 216.7 L719.4 215.4 L728.0 213.6 L736.1 211.6 L743.6 209.2 L750.4 206.4 L756.4 203.5 L761.7 200.3 L766.0 196.9 L769.5 193.3 L772.0 189.6 L773.5 185.8 L774.0 182.0 M604.1 133.2 L602.8 136.5 L602.3 139.8 L602.8 143.1 L604.1 146.4 L606.2 149.6 L609.2 152.7 L613.0 155.6 L617.5 158.4 L622.8 161.0 L628.7 163.3 L635.2 165.4 L642.2 167.2 L649.6 168.7 L657.4 169.9 L665.4 170.7 L673.7 171.3 L682.0 171.4 L690.3 171.3 L698.6 170.7 L706.6 169.9 L714.4 168.7 L721.8 167.2 L728.8 165.4 L735.3 163.3 L741.2 161.0 L746.5 158.4 L751.0 155.6 L754.8 152.7 L757.8 149.6 L759.9 146.4 L761.2 143.1 L761.7 139.8 L761.2 136.5 L759.9 133.2 M651.2 95.3 L647.8 96.7 L644.8 98.1 L642.2 99.7 L640.0 101.4 L638.3 103.2 L637.0 105.1 L636.3 107.0 L636.0 108.9 L636.3 110.8 L637.0 112.7 L638.3 114.5 L640.0 116.3 L642.2 118.0 L644.8 119.6 L647.8 121.1 L651.2 122.5 L655.0 123.7 L659.0 124.7 L663.3 125.6 L667.8 126.3 L672.4 126.7 L677.2 127.0 L682.0 127.1 L686.8 127.0 L691.6 126.7 L696.2 126.3 L700.7 125.6 L705.0 124.7 L709.0 123.7 L712.8 122.5 L716.2 121.1 L719.2 119.6 L721.8 118.0 L724.0 116.3 L725.7 114.5 L727.0 112.7 L727.7 110.8 L728.0 108.9 L727.7 107.0 L727.0 105.1 L725.7 103.2 L724.0 101.4 L721.8 99.7 L719.2 98.1 L716.2 96.7 L712.8 95.3 M682.0 90.4 L682.0 91.8 L682.0 94.2 L682.0 97.6 M663.3 92.0 L667.8 91.9 L672.4 92.8 L677.2 94.7 L682.0 97.6 M635.2 103.0 L642.2 99.7 L649.6 97.4 L657.4 96.1 L665.4 95.6 L673.7 96.1 L682.0 97.6 M590.0 182.0 L590.5 173.2 L592.0 164.4 L594.5 155.9 L598.0 147.7 L602.3 139.8 L607.6 132.4 L613.6 125.5 L620.4 119.3 L627.9 113.7 L636.0 108.9 L644.6 104.9 L653.6 101.7 L662.9 99.4 L672.4 98.0 L682.0 97.6 M628.7 257.0 L622.8 252.1 L617.5 246.4 L613.0 240.0 L609.2 233.0 L606.2 225.5 L604.1 217.4 L602.8 209.0 L602.3 200.3 L602.8 191.3 L604.1 182.3 L606.2 173.3 L609.2 164.3 L613.0 155.6 L617.5 147.2 L622.8 139.1 L628.7 131.5 L635.2 124.4 L642.2 118.0 L649.6 112.3 L657.4 107.3 L665.4 103.2 L673.7 99.9 L682.0 97.6 M659.0 270.9 L655.0 268.9 L651.2 265.9 L647.8 262.0 L644.8 257.2 L642.2 251.6 L640.0 245.2 L638.3 238.2 L637.0 230.5 L636.3 222.3 L636.0 213.6 L636.3 204.6 L637.0 195.4 L638.3 186.0 L640.0 176.6 L642.2 167.2 L644.8 158.0 L647.8 149.0 L651.2 140.4 L655.0 132.3 L659.0 124.7 L663.3 117.7 L667.8 111.5 L672.4 106.0 L677.2 101.3 L682.0 97.6 M682.0 274.0 L682.0 273.4 L682.0 271.8 L682.0 269.2 L682.0 265.6 L682.0 261.2 L682.0 255.9 L682.0 249.7 L682.0 242.8 L682.0 235.3 L682.0 227.2 L682.0 218.5 L682.0 209.5 L682.0 200.2 L682.0 190.7 L682.0 181.0 L682.0 171.4 L682.0 161.9 L682.0 152.7 L682.0 143.7 L682.0 135.2 L682.0 127.1 L682.0 119.7 L682.0 113.0 L682.0 107.0 L682.0 101.8 L682.0 97.6 M705.0 270.9 L709.0 268.9 L712.8 265.9 L716.2 262.0 L719.2 257.2 L721.8 251.6 L724.0 245.2 L725.7 238.2 L727.0 230.5 L727.7 222.3 L728.0 213.6 L727.7 204.6 L727.0 195.4 L725.7 186.0 L724.0 176.6 L721.8 167.2 L719.2 158.0 L716.2 149.0 L712.8 140.4 L709.0 132.3 L705.0 124.7 L700.7 117.7 L696.2 111.5 L691.6 106.0 L686.8 101.3 L682.0 97.6 M735.3 257.0 L741.2 252.1 L746.5 246.4 L751.0 240.0 L754.8 233.0 L757.8 225.5 L759.9 217.4 L761.2 209.0 L761.7 200.3 L761.2 191.3 L759.9 182.3 L757.8 173.3 L754.8 164.3 L751.0 155.6 L746.5 147.2 L741.2 139.1 L735.3 131.5 L728.8 124.4 L721.8 118.0 L714.4 112.3 L706.6 107.3 L698.6 103.2 L690.3 99.9 L682.0 97.6 M774.0 182.0 L773.5 173.2 L772.0 164.4 L769.5 155.9 L766.0 147.7 L761.7 139.8 L756.4 132.4 L750.4 125.5 L743.6 119.3 L736.1 113.7 L728.0 108.9 L719.4 104.9 L710.4 101.7 L701.1 99.4 L691.6 98.0 L682.0 97.6 M728.8 103.0 L721.8 99.7 L714.4 97.4 L706.6 96.1 L698.6 95.6 L690.3 96.1 L682.0 97.6 M700.7 92.0 L696.2 91.9 L691.6 92.8 L686.8 94.7 L682.0 97.6" fill="none" stroke="#fff4f5" stroke-opacity="0.16" stroke-width="0.9"/>
+<path d="M604 190 Q650 164 694 198 T768 168" fill="none" stroke="#ff3b47" stroke-width="5" opacity="0.4" filter="url(#softGlow)"/>
+<path d="M604 190 Q650 164 694 198 T768 168" fill="none" stroke="#ff9a9e" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M626 226 Q676 204 730 232" fill="none" stroke="#ff3b47" stroke-opacity="0.65" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="716" cy="200" r="98" fill="#050406" opacity="0.48"/>
+<circle cx="654" cy="152" r="54" fill="url(#planetSpec)"/>
+<circle cx="664" cy="166" r="4" fill="#ffffff" stroke="#ff3b47" stroke-width="1.5"/>
+<circle cx="664" cy="166" r="4" fill="none" stroke="#ff5b60" stroke-width="1.3"><animate attributeName="r" values="4;22" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.9;0" dur="2.6s" repeatCount="indefinite"/></circle>
+</g>
+<circle cx="682" cy="182" r="92" fill="none" stroke="#ffd8da" stroke-opacity="0.22" stroke-width="1.2"/>
 
-      <!-- Tilted elliptical orbit -->
-      <g transform="rotate(-18)">
-        <ellipse rx="124" ry="42" fill="none" stroke="#f04444" stroke-opacity=".42" stroke-width="1.2"/>
-        <ellipse rx="124" ry="42" fill="none" stroke="#fff" stroke-opacity=".14" stroke-dasharray="2 6"/>
-        <!-- Orbiting Moon -->
-        <circle r="7.5" fill="#d9cfd1" stroke="#fff" stroke-opacity=".7" stroke-width=".9">
-          <animateMotion dur="9s" repeatCount="indefinite" path="M124 0 A124 42 0 1 0 -124 0 A124 42 0 1 0 124 0"/>
-        </circle>
-      </g>
-
-      <!-- Counter-tilted secondary ring -->
-      <g transform="rotate(24)">
-        <ellipse rx="96" ry="30" fill="none" stroke="#ff7a7f" stroke-opacity=".28" stroke-dasharray="8 6">
-          <animateTransform attributeName="transform" type="rotate" values="0;360" dur="22s" repeatCount="indefinite"/>
-        </ellipse>
-      </g>
-
-      <!-- Central Earth Globe -->
-      <circle r="64" fill="url(#planet)" stroke="#8e6268" stroke-width="1"/>
-      <g fill="none" stroke="#fff" stroke-opacity=".18" stroke-width=".9">
-        <ellipse rx="64" ry="20"/>
-        <ellipse rx="64" ry="42"/>
-        <ellipse rx="22" ry="64"/>
-        <ellipse rx="46" ry="64"/>
-        <path d="M-64 0 H64 M0 -64 V64" stroke-opacity=".12"/>
-      </g>
-      <!-- Glowing tectonic / deep-time horizon seam -->
-      <path d="M-61 -14 Q-16 14 28 -4 T62 -10" fill="none" stroke="#ff5b60" stroke-width="2" stroke-linecap="round"/>
-      <path d="M-54 22 Q-8 38 42 18" fill="none" stroke="#f04444" stroke-opacity=".55" stroke-width="1.3"/>
-      <!-- Specimen accession pin on globe -->
-      <circle cx="18" cy="-16" r="3.4" fill="#ff7378"/>
-      <circle cx="18" cy="-16" r="3.4" fill="none" stroke="#ff7378">
-        <animate attributeName="r" values="3.4;16" dur="2.2s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values=".9;0" dur="2.2s" repeatCount="indefinite"/>
+    <g transform="translate(682 182) rotate(-19)">
+      <path d="M-176 0 A176 52 0 0 0 176 0" fill="none" stroke="#ff5b60" stroke-opacity="0.7" stroke-width="1.4"/>
+      <circle r="4" fill="#ff5b60" opacity="0.28"><animateMotion dur="10s" begin="-0.16s" repeatCount="indefinite" path="M176 0 A176 52 0 1 0 -176 0 A176 52 0 1 0 176 0"/></circle>
+      <circle r="6" fill="#ff7378" opacity="0.45"><animateMotion dur="10s" begin="-0.08s" repeatCount="indefinite" path="M176 0 A176 52 0 1 0 -176 0 A176 52 0 1 0 176 0"/></circle>
+      <circle r="10.5" fill="url(#moonShade)" stroke="#f5eaec" stroke-opacity="0.7" stroke-width="0.9">
+        <animateMotion dur="10s" repeatCount="indefinite" path="M176 0 A176 52 0 1 0 -176 0 A176 52 0 1 0 176 0"/>
       </circle>
-
-      <!-- Horizon ruler line -->
-      <path d="M-142 106 H142" stroke="#fff" stroke-opacity=".12"/>
-      <path d="M-142 106 H-28" stroke="#f04444" stroke-width="1.8"/>
-      <circle cx="-28" cy="106" r="2.6" fill="#ff7378"/>
-
-      <!-- Epoch telemetry switcher -->
-      <g font-family="ui-monospace,monospace" font-size="9" letter-spacing="1.2">
-        <text x="-142" y="99" fill="#ff777a" opacity="0">EPOCH : 4.54 Ga · HADEAN
-          <animate attributeName="opacity" values="1;1;0;0;0;0;0;0" keyTimes="0;.24;.25;1;1;1;1;1" dur="8s" repeatCount="indefinite"/>
-        </text>
-        <text x="-142" y="99" fill="#ff777a" opacity="0">EPOCH : 541 Ma · PALEOZOIC
-          <animate attributeName="opacity" values="0;0;1;1;0;0;0;0" keyTimes="0;.24;.25;.49;.5;1;1;1" dur="8s" repeatCount="indefinite"/>
-        </text>
-        <text x="-142" y="99" fill="#ff777a" opacity="0">EPOCH : 66 Ma · MESOZOIC
-          <animate attributeName="opacity" values="0;0;0;0;1;1;0;0" keyTimes="0;.49;.5;.74;.75;1;1;1" dur="8s" repeatCount="indefinite"/>
-        </text>
-        <text x="-142" y="99" fill="#ff777a" opacity="0">EPOCH : 10 ka · ANTIQUITY
-          <animate attributeName="opacity" values="0;0;0;0;0;0;1;1" keyTimes="0;.74;.75;1;1;1;1;1" dur="8s" repeatCount="indefinite"/>
-        </text>
-      </g>
     </g>
+    
 
-    <!-- Left typography block -->
-    <g font-family="ui-monospace,monospace">
-      <text x="28" y="34" fill="#ff686d" font-size="11" letter-spacing="2">PROJECT 02 / DEEP TIME × 3D</text>
-      <text x="28" y="93" fill="#f7f1f1" font-family="Arial,sans-serif" font-size="43" font-weight="800">MUSEO<tspan fill="#f04444">.</tspan></text>
-      <text x="30" y="120" fill="#c5b9bc" font-size="12">4.54 billion years in real-time WebGL.</text>
-      <path d="M30 145H215" stroke="#f04444" stroke-width="2"/>
-      <text x="30" y="172" fill="#8d8083" font-size="10" letter-spacing="1.5">44 SPECIMENS · 33 MESHES · DOSSIERS</text>
-      <text x="30" y="276" fill="#8d8083" font-size="10" letter-spacing="2">NEXT.JS 16 / THREE.JS / WEBGL</text>
-      <text x="686" y="276" text-anchor="end" fill="#f04444" font-size="10">LIVE : VERCEL</text>
+    <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1.1">
+      <path d="M664 166 L584 88 H448" fill="none" stroke="#ff6b70" stroke-opacity="0.8" stroke-width="1"/>
+      <text x="448" y="82" fill="#ff9a9f">SPECIMEN · #044</text>
+      <text x="912" y="84" text-anchor="end" fill="#d8ced1">TILT 23.4° · WEBGL</text>
     </g>
+    
 
-    <!-- Diagonal sheen sweep -->
-    <g style="mix-blend-mode:screen">
-      <rect y="-10" width="90" height="330" fill="url(#shine)" transform="skewX(-20)" opacity=".9">
-        <animate attributeName="x" values="-160;880" dur="6s" begin="-1.5s" repeatCount="indefinite"/>
+    <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+      <text x="456" y="310" fill="#ff8388" font-size="9.2" letter-spacing="1.4" opacity="0">4.54 Ga · HADEAN &amp; MAGMA CRUST
+        <animate attributeName="opacity" values="1;1;0;0;0;0;0;0" keyTimes="0;.23;.25;1;1;1;1;1" dur="8s" repeatCount="indefinite"/>
+      </text>
+      <text x="456" y="310" fill="#ff8388" font-size="9.2" letter-spacing="1.4" opacity="0">541 Ma · PALEOZOIC &amp; CAMBRIAN SEAS
+        <animate attributeName="opacity" values="0;0;1;1;0;0;0;0" keyTimes="0;.23;.25;.48;.5;1;1;1" dur="8s" repeatCount="indefinite"/>
+      </text>
+      <text x="456" y="310" fill="#ff8388" font-size="9.2" letter-spacing="1.4" opacity="0">66 Ma · MESOZOIC · K–Pg BOUNDARY
+        <animate attributeName="opacity" values="0;0;0;0;1;1;0;0" keyTimes="0;.48;.5;.73;.75;1;1;1" dur="8s" repeatCount="indefinite"/>
+      </text>
+      <text x="456" y="310" fill="#ff8388" font-size="9.2" letter-spacing="1.4" opacity="0">10 ka · HUMAN CIVILIZATIONS
+        <animate attributeName="opacity" values="0;0;0;0;0;0;1;1" keyTimes="0;.73;.75;1;1;1;1;1" dur="8s" repeatCount="indefinite"/>
+      </text>
+      <text x="908" y="310" text-anchor="end" fill="#8f8589" font-size="9" letter-spacing="1.2">DEEP TIME SCALE</text>
+      <rect x="456" y="320" width="452" height="4" rx="2" fill="#ffffff" fill-opacity="0.1"/>
+      <rect x="456" y="320" width="0" height="4" rx="2" fill="url(#ruleGrad)">
+        <animate attributeName="width" values="52;380;422;452;52" dur="8s" repeatCount="indefinite"/>
+      </rect>
+      <circle cx="456" cy="322" r="4.5" fill="#ffffff" stroke="#ff3b47" stroke-width="1.4">
+        <animate attributeName="cx" values="508;836;878;908;508" dur="8s" repeatCount="indefinite"/>
+      </circle>
+      <text x="456" y="338" fill="#7f7579" font-size="8.5" letter-spacing="1">4.54 Ga</text>
+      <text x="908" y="338" text-anchor="end" fill="#7f7579" font-size="8.5" letter-spacing="1">NOW</text>
+    </g>
+    
+
+    <!-- Subtle Left-Zone Readability Veil -->
+    <rect x="0" y="0" width="520" height="420" fill="url(#leftMask)" pointer-events="none"/>
+
+    <!-- Editorial HUD & Typography -->
+    
+    <!-- Editorial Left Zone -->
+    <g><circle cx="48" cy="48" r="3.5" fill="#ff3b47"/><circle cx="48" cy="48" r="3.5" fill="none" stroke="#ff3b47" stroke-width="1.2"><animate attributeName="r" values="3.5;10" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.85;0" dur="2.4s" repeatCount="indefinite"/></circle><text x="62" y="52" fill="#ff6d73" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="2.4">02 // DEEP TIME × 3D WEBGL</text></g>
+    <text x="42" y="124" fill="url(#titleMetal)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="52" font-weight="800" letter-spacing="-1.6">MUSEO<tspan fill="#ff3b47">.</tspan></text>
+    <text x="42" y="160" fill="#beb5b8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="400">Interactive 3D digital museum spanning 4.54 billion</text><text x="42" y="181" fill="#beb5b8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="400">years of Earth history &amp; human antiquity.</text>
+    <line x1="42" y1="218" x2="210" y2="218" stroke="url(#ruleGrad)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="218" y1="218" x2="364" y2="218" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1"/>
+    <g transform="translate(42 244)"><rect width="71" height="24" rx="12" fill="rgba(240,68,68,0.13)" stroke="rgba(255,91,96,0.48)" stroke-width="1"/><text x="35.5" y="15.5" text-anchor="middle" fill="#ff9196" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.2" letter-spacing="0.9">4.54 Ga</text></g><g transform="translate(121 244)"><rect width="105" height="24" rx="12" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/><text x="52.5" y="15.5" text-anchor="middle" fill="#d7ced1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.2" letter-spacing="0.9">44 SPECIMENS</text></g><g transform="translate(234 244)"><rect width="85" height="24" rx="12" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/><text x="42.5" y="15.5" text-anchor="middle" fill="#d7ced1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.2" letter-spacing="0.9">33 MESHES</text></g>
+
+    <!-- Bottom HUD Bar -->
+    <line x1="42" y1="366" x2="918" y2="366" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"/>
+    <text x="42" y="392" fill="#8f8589" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" letter-spacing="2">NEXT.JS 16  ·  THREE.JS  ·  GLSL  ·  GSAP</text>
+    <g>
+      <circle cx="796.0" cy="388.5" r="3.2" fill="#ff3b47">
+        <animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="918" y="392" text-anchor="end" fill="#ff7379" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" letter-spacing="1.4">LIVE · VERCEL</text>
+    </g>
+    
+
+    <!-- Specular Glass Sweep -->
+    <g style="mix-blend-mode:screen" opacity="0.85">
+      <rect y="-20" width="120" height="460" fill="url(#shine)" transform="skewX(-22)">
+        <animate attributeName="x" values="-220;1220" dur="7.5s" begin="-1.8s" repeatCount="indefinite"/>
       </rect>
     </g>
 
-    <!-- Horizontal scan line -->
-    <rect width="720" height="2" fill="url(#edge)" opacity=".5">
-      <animate attributeName="y" values="-4;310" dur="5.6s" begin="-1.2s" repeatCount="indefinite"/>
+    <!-- Horizontal Laser Scan -->
+    <rect x="0" width="960" height="1.5" fill="url(#scanEdge)" opacity="0.28">
+      <animate attributeName="y" values="-6;426" dur="6.4s" begin="-1.8s" repeatCount="indefinite"/>
     </rect>
   </g>
 
-  <rect x=".5" y=".5" width="719" height="309" rx="12" fill="none" stroke="#fff" stroke-opacity=".14"/>
-  <rect x=".5" y=".5" width="719" height="309" rx="12" fill="none" stroke="#ff5b60" stroke-width="2" stroke-linecap="round" stroke-dasharray="90 2060" pathLength="2060" opacity=".95">
-    <animate attributeName="stroke-dashoffset" values="0;-2060" dur="9s" repeatCount="indefinite"/>
+  <!-- Crisp Glass Perimeter + Animated Laser Comet -->
+  <rect x="0.75" y="0.75" width="958.5" height="418.5" rx="17.5" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="958.5" height="418.5" rx="17.5" fill="none" stroke="#ff525a" stroke-width="2" stroke-linecap="round" stroke-dasharray="140 2725" pathLength="2725" opacity="0.92">
+    <animate attributeName="stroke-dashoffset" values="0;-2725" dur="9s" repeatCount="indefinite"/>
   </rect>
 </svg>
