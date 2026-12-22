@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="t d">
   <title id="t">PriceSentinel — terminal price tracking automation</title>
-  <desc id="d">Dark glass telemetry console with animated candlestick volume, self-drawing price curve, trigger threshold, and radar sweep beacon.</desc>
+  <desc id="d">GPU-composited dark glass telemetry console with animated candlesticks, price curve, trigger threshold, and radar sweep beacon.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#191316"/>
@@ -11,6 +11,16 @@
       <stop offset="0%" stop-color="#ff2e3d" stop-opacity="0.30"/>
       <stop offset="48%" stop-color="#8b141e" stop-opacity="0.11"/>
       <stop offset="100%" stop-color="#08080a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="redRadialGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff2e3d" stop-opacity="0.85"/>
+      <stop offset="42%" stop-color="#ff2e3d" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ff2e3d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadowRadial" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.72"/>
+      <stop offset="70%" stop-color="#000000" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="topRim" cx="18%" cy="0%" r="65%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.08"/>
@@ -26,13 +36,13 @@
       <stop offset="100%" stop-color="#9e9397"/>
     </linearGradient>
     <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ff6b70" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffd5d7" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#ff6b70" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffe4e6" stop-opacity="0.085"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="scanEdge" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#f04444" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ff7a80" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#ff7a80" stop-opacity="0.72"/>
       <stop offset="100%" stop-color="#f04444" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="redSolid" x1="0" y1="0" x2="1" y2="1">
@@ -53,87 +63,96 @@
       <stop offset="100%" stop-color="#09080a"/>
     </linearGradient>
     <linearGradient id="leftMask" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#09080b" stop-opacity="0.92"/>
-      <stop offset="38%" stop-color="#09080b" stop-opacity="0.45"/>
+      <stop offset="0%" stop-color="#09080b" stop-opacity="0.9"/>
+      <stop offset="38%" stop-color="#09080b" stop-opacity="0.42"/>
       <stop offset="55%" stop-color="#09080b" stop-opacity="0"/>
     </linearGradient>
     <pattern id="microgrid" width="32" height="32" patternUnits="userSpaceOnUse">
       <path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity="0.036" stroke-width="1"/>
       <circle cx="0" cy="0" r="0.8" fill="#fff" fill-opacity="0.08"/>
-      <animateTransform attributeName="patternTransform" type="translate" values="0 0;32 32" dur="14s" repeatCount="indefinite"/>
     </pattern>
-    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
-    <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4.5"/></filter>
     <clipPath id="frame"><rect width="960" height="420" rx="18"/></clipPath>
     <style>
-      .pulse { animation: pulse 2.8s ease-in-out infinite; }
-      @keyframes pulse { 0%,100% { opacity: .45 } 50% { opacity: 1 } }
+      
+.gpu { transform-box: fill-box; transform-origin: center; }
+.pulse { animation: pulse 2.8s cubic-bezier(0.45,0,0.55,1) infinite; }
+.ping { transform-origin: 0 0; animation: ping 2.6s cubic-bezier(0.16,1,0.3,1) infinite; }
+.ember { animation: emberRise 6s linear infinite; }
+.floatSlow { animation: floatSlow 4.2s cubic-bezier(0.45,0,0.55,1) infinite; }
+.floatMed { animation: floatMed 3.6s cubic-bezier(0.45,0,0.55,1) infinite; }
+.haloBreathe { transform-box: fill-box; transform-origin: center; animation: haloBreathe 5.4s cubic-bezier(0.45,0,0.55,1) infinite; }
+.spinSlow { transform-origin: 0 0; animation: spinCW 42s linear infinite; }
+.spinMed { transform-origin: 0 0; animation: spinCW 16s linear infinite; }
+.spinFast { transform-origin: 0 0; animation: spinCW 3.4s linear infinite; }
+.shineSweep { animation: shineSweep 7.6s cubic-bezier(0.4,0,0.2,1) infinite; }
+.scanSweep { animation: scanSweep 6.4s linear infinite; }
+.borderComet { animation: cometLoop 9s linear infinite; }
+@keyframes pulse { 0%,100% { opacity: .48 } 50% { opacity: 1 } }
+@keyframes ping { 0% { transform: scale(1); opacity: .88 } 85%,100% { transform: scale(2.8); opacity: 0 } }
+@keyframes emberRise { 0% { transform: translate3d(0,0,0); opacity: 0 } 22% { opacity: .78 } 78% { opacity: .6 } 100% { transform: translate3d(0,-54px,0); opacity: 0 } }
+@keyframes floatSlow { 0%,100% { transform: translate3d(0,0,0) } 50% { transform: translate3d(0,-9px,0) } }
+@keyframes floatMed { 0%,100% { transform: translate3d(0,0,0) } 50% { transform: translate3d(0,-6px,0) } }
+@keyframes haloBreathe { 0%,100% { transform: scale(0.96); opacity: .76 } 50% { transform: scale(1.06); opacity: 1 } }
+@keyframes spinCW { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }
+@keyframes shineSweep { 0% { transform: translate3d(-240px,0,0) skewX(-22deg) } 65%,100% { transform: translate3d(1360px,0,0) skewX(-22deg) } }
+@keyframes scanSweep { from { transform: translate3d(0,-8px,0) } to { transform: translate3d(0,432px,0) } }
+@keyframes cometLoop { from { stroke-dashoffset: 0 } to { stroke-dashoffset: -2725 } }
+
+      
+    .radarPing { transform-origin: 0 0; animation: rPing 2.4s cubic-bezier(0.16,1,0.3,1) infinite; }
+    .areaFade { animation: areaF 6s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .priceDraw { animation: pDraw 6s linear infinite; }
+    .sig1 { animation: s1 4s linear infinite; }
+    .sig2 { animation: s2 4s linear infinite; }
+    @keyframes rPing { 0% { transform: scale(0.8); opacity: .85 } 100% { transform: scale(3.5); opacity: 0 } }
+    @keyframes areaF { 0%,100% { opacity: 0 } 42%,88% { opacity: 1 } }
+    @keyframes pDraw { 0% { stroke-dashoffset: 1 } 42%,90% { stroke-dashoffset: 0 } 100% { stroke-dashoffset: 1 } }
+    @keyframes s1 { 0%,48% { opacity: 1 } 50%,100% { opacity: 0 } }
+    @keyframes s2 { 0%,48% { opacity: 0 } 50%,100% { opacity: 1 } }
+    
       @media (prefers-reduced-motion: reduce) {
-        .pulse { animation: none }
+        * { animation: none !important; }
       }
     </style>
     
     <linearGradient id="termBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#171419"/>
-      <stop offset="100%" stop-color="#0b090d"/>
+      <stop offset="0%" stop-color="#171419"/><stop offset="100%" stop-color="#0b090d"/>
     </linearGradient>
     <linearGradient id="priceArea" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ff3b47" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#ff3b47" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#ff3b47" stop-opacity="0.34"/><stop offset="100%" stop-color="#ff3b47" stop-opacity="0"/>
     </linearGradient>
     
   </defs>
 
   <g clip-path="url(#frame)">
-    <!-- Studio Obsidian Base -->
     <rect width="960" height="420" fill="url(#bg)"/>
     <rect width="960" height="420" fill="url(#microgrid)"/>
     <rect width="960" height="420" fill="url(#topRim)"/>
 
-    <!-- Atmospheric Stage Lighting -->
-    <ellipse cx="680" cy="195" rx="260" ry="175" fill="url(#halo)">
-      <animate attributeName="opacity" values="0.72;1;0.72" dur="5.2s" repeatCount="indefinite"/>
-      <animate attributeName="rx" values="248;278;248" dur="5.2s" repeatCount="indefinite"/>
-    </ellipse>
+    <ellipse class="haloBreathe" cx="680" cy="195" rx="260" ry="175" fill="url(#halo)"/>
 
-    <!-- Subtle Vertical Stage Divider -->
     <line x1="418" y1="36" x2="418" y2="348" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="2 6"/>
 
-    <!-- Floating Ember Field -->
-    <circle cx="778" cy="301" r="1.7" fill="#ff6b70" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="5.0s" begin="-1.1s" repeatCount="indefinite"/><animate attributeName="cy" values="301;266" dur="5.0s" begin="-1.1s" repeatCount="indefinite"/></circle>
-<circle cx="590" cy="94" r="1.7" fill="#ff4752" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="4.9s" begin="-2.5s" repeatCount="indefinite"/><animate attributeName="cy" values="94;60" dur="4.9s" begin="-2.5s" repeatCount="indefinite"/></circle>
-<circle cx="747" cy="337" r="1.5" fill="#ff4752" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="7.3s" begin="-2.6s" repeatCount="indefinite"/><animate attributeName="cy" values="337;265" dur="7.3s" begin="-2.6s" repeatCount="indefinite"/></circle>
-<circle cx="649" cy="351" r="1.1" fill="#ff4752" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="4.5s" begin="-0.4s" repeatCount="indefinite"/><animate attributeName="cy" values="351;291" dur="4.5s" begin="-0.4s" repeatCount="indefinite"/></circle>
-<circle cx="470" cy="355" r="2.1" fill="#ffd5d7" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="4.4s" begin="-1.7s" repeatCount="indefinite"/><animate attributeName="cy" values="355;309" dur="4.4s" begin="-1.7s" repeatCount="indefinite"/></circle>
-<circle cx="847" cy="132" r="1.2" fill="#ff6b70" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="7.6s" begin="-5.9s" repeatCount="indefinite"/><animate attributeName="cy" values="132;88" dur="7.6s" begin="-5.9s" repeatCount="indefinite"/></circle>
-<circle cx="806" cy="54" r="1.9" fill="#ff4752" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="7.6s" begin="-5.0s" repeatCount="indefinite"/><animate attributeName="cy" values="54;-18" dur="7.6s" begin="-5.0s" repeatCount="indefinite"/></circle>
-<circle cx="738" cy="276" r="1.8" fill="#ffd5d7" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="7.9s" begin="-1.2s" repeatCount="indefinite"/><animate attributeName="cy" values="276;211" dur="7.9s" begin="-1.2s" repeatCount="indefinite"/></circle>
-<circle cx="826" cy="212" r="1.8" fill="#ff6b70" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="5.5s" begin="-0.1s" repeatCount="indefinite"/><animate attributeName="cy" values="212;182" dur="5.5s" begin="-0.1s" repeatCount="indefinite"/></circle>
-<circle cx="929" cy="313" r="1.3" fill="#ff4752" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="6.8s" begin="-2.8s" repeatCount="indefinite"/><animate attributeName="cy" values="313;263" dur="6.8s" begin="-2.8s" repeatCount="indefinite"/></circle>
-<circle cx="708" cy="92" r="2.1" fill="#ff6b70" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="7.5s" begin="-7.5s" repeatCount="indefinite"/><animate attributeName="cy" values="92;26" dur="7.5s" begin="-7.5s" repeatCount="indefinite"/></circle>
-<circle cx="845" cy="97" r="1.1" fill="#ff4752" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="7.6s" begin="-0.0s" repeatCount="indefinite"/><animate attributeName="cy" values="97;28" dur="7.6s" begin="-0.0s" repeatCount="indefinite"/></circle>
-<circle cx="424" cy="174" r="1.0" fill="#ff8d92" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="5.5s" begin="-3.8s" repeatCount="indefinite"/><animate attributeName="cy" values="174;119" dur="5.5s" begin="-3.8s" repeatCount="indefinite"/></circle>
-<circle cx="422" cy="178" r="1.6" fill="#ff4752" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="8.7s" begin="-8.7s" repeatCount="indefinite"/><animate attributeName="cy" values="178;134" dur="8.7s" begin="-8.7s" repeatCount="indefinite"/></circle>
-<circle cx="919" cy="284" r="1.0" fill="#ffd5d7" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="5.6s" begin="-2.3s" repeatCount="indefinite"/><animate attributeName="cy" values="284;225" dur="5.6s" begin="-2.3s" repeatCount="indefinite"/></circle>
-<circle cx="434" cy="197" r="1.3" fill="#ffd5d7" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="7.2s" begin="-0.5s" repeatCount="indefinite"/><animate attributeName="cy" values="197;161" dur="7.2s" begin="-0.5s" repeatCount="indefinite"/></circle>
-<circle cx="765" cy="368" r="1.4" fill="#ff8d92" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="4.6s" begin="-4.2s" repeatCount="indefinite"/><animate attributeName="cy" values="368;312" dur="4.6s" begin="-4.2s" repeatCount="indefinite"/></circle>
-<circle cx="645" cy="308" r="1.6" fill="#ffd5d7" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="5.3s" begin="-3.7s" repeatCount="indefinite"/><animate attributeName="cy" values="308;257" dur="5.3s" begin="-3.7s" repeatCount="indefinite"/></circle>
+    <circle class="ember" cx="808" cy="321" r="1.5" fill="#ff6b70" style="animation-duration:7.4s;animation-delay:-1.3s"/>
+<circle class="ember" cx="686" cy="69" r="1.1" fill="#ffd6d8" style="animation-duration:6.5s;animation-delay:-0.7s"/>
+<circle class="ember" cx="700" cy="248" r="1.6" fill="#ff9095" style="animation-duration:7.1s;animation-delay:-4.8s"/>
+<circle class="ember" cx="465" cy="228" r="1.8" fill="#ff6b70" style="animation-duration:6.7s;animation-delay:-0.8s"/>
+<circle class="ember" cx="486" cy="193" r="2.0" fill="#ff9095" style="animation-duration:5.1s;animation-delay:-3.2s"/>
+<circle class="ember" cx="425" cy="231" r="1.3" fill="#ff6b70" style="animation-duration:6.2s;animation-delay:-5.7s"/>
+<circle class="ember" cx="523" cy="187" r="1.7" fill="#ffd6d8" style="animation-duration:7.1s;animation-delay:-0.3s"/>
+<circle class="ember" cx="836" cy="74" r="1.7" fill="#ff9095" style="animation-duration:6.9s;animation-delay:-5.8s"/>
+<circle class="ember" cx="768" cy="296" r="1.6" fill="#ff6b70" style="animation-duration:6.6s;animation-delay:-3.6s"/>
+<circle class="ember" cx="885" cy="288" r="2.0" fill="#ffd6d8" style="animation-duration:7.0s;animation-delay:-7.0s"/>
 
-    <!-- Corner Micro Registration Marks -->
     <g fill="none" stroke="#ff5b60" stroke-opacity="0.45" stroke-width="1.2">
       <path d="M22 36V22H36 M938 36V22H924 M22 384V398H36 M938 384V398H924"/>
     </g>
 
-    <!-- Right-Stage 3D Centerpiece -->
     
     <g transform="translate(454 58)">
-      <!-- Drop shadow & rear ghost plate -->
-      <rect x="14" y="14" width="446" height="266" rx="14" fill="#000" opacity="0.55" filter="url(#glow)"/>
+      <ellipse cx="232" cy="272" rx="224" ry="26" fill="url(#shadowRadial)" opacity="0.72"/>
       <rect x="10" y="-8" width="440" height="264" rx="12" fill="#141115" stroke="#ffffff" stroke-opacity="0.08"/>
-
-      <!-- Primary terminal glass panel -->
       <rect width="452" height="270" rx="12" fill="url(#termBg)" stroke="#62464c" stroke-opacity="0.7" stroke-width="1.1"/>
-      <!-- Header bar -->
       <rect width="452" height="32" rx="12" fill="#1c171b"/>
       <rect y="20" width="452" height="12" fill="#1c171b"/>
       <line x1="0" y1="32" x2="452" y2="32" stroke="#ffffff" stroke-opacity="0.09"/>
@@ -142,127 +161,83 @@
       <circle cx="46" cy="16" r="4" fill="#463d40"/>
       <text x="64" y="20" fill="#a89ea2" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" letter-spacing="0.8">pricesentinel --watch --target ₹14,999</text>
 
-      <!-- Horizontal grid lines inside chart -->
       <g stroke="#ffffff" stroke-opacity="0.06">
-        <line x1="22" y1="74" x2="352" y2="74"/>
-        <line x1="22" y1="118" x2="352" y2="118"/>
-        <line x1="22" y1="162" x2="352" y2="162"/>
-        <line x1="22" y1="206" x2="352" y2="206"/>
+        <line x1="22" y1="74" x2="352" y2="74"/><line x1="22" y1="118" x2="352" y2="118"/>
+        <line x1="22" y1="162" x2="352" y2="162"/><line x1="22" y1="206" x2="352" y2="206"/>
       </g>
-
-      <!-- Alert threshold dashed line -->
       <line x1="22" y1="176" x2="352" y2="176" stroke="#ff525a" stroke-dasharray="5 5" stroke-opacity="0.75" stroke-width="1.2"/>
       <rect x="26" y="159" width="102" height="16" rx="4" fill="#320b10" stroke="#ff525a" stroke-opacity="0.5"/>
       <text x="77" y="170.5" text-anchor="middle" fill="#ff9ea3" font-family="ui-monospace,monospace" font-size="8.5" letter-spacing="0.6">TRIGGER ₹14,999</text>
 
-      <!-- Subtle Candlestick volume bars -->
       <g fill="#ffffff" fill-opacity="0.10">
-        <rect x="34" y="114" width="10" height="92" rx="2"/>
-        <rect x="66" y="96" width="10" height="110" rx="2"/>
-        <rect x="98" y="128" width="10" height="78" rx="2"/>
-        <rect x="130" y="88" width="10" height="118" rx="2"/>
-        <rect x="162" y="108" width="10" height="98" rx="2"/>
-        <rect x="194" y="138" width="10" height="68" rx="2"/>
+        <rect x="34" y="114" width="10" height="92" rx="2"/><rect x="66" y="96" width="10" height="110" rx="2"/>
+        <rect x="98" y="128" width="10" height="78" rx="2"/><rect x="130" y="88" width="10" height="118" rx="2"/>
+        <rect x="162" y="108" width="10" height="98" rx="2"/><rect x="194" y="138" width="10" height="68" rx="2"/>
         <rect x="226" y="154" width="10" height="52" rx="2" fill="#ff3b47" fill-opacity="0.32"/>
         <rect x="258" y="168" width="10" height="38" rx="2" fill="#ff3b47" fill-opacity="0.45"/>
         <rect x="290" y="182" width="10" height="24" rx="2" fill="#ff3b47" fill-opacity="0.6"/>
         <rect x="322" y="188" width="10" height="18" rx="2" fill="#ff3b47" fill-opacity="0.72"/>
       </g>
 
-      <!-- Area gradient under animated price line -->
-      <path d="M26 106 L68 88 L104 122 L138 76 L172 102 L206 134 L240 148 L272 174 L306 188 L342 196 L342 212 L26 212 Z" fill="url(#priceArea)" opacity="0">
-        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.42;.9;1" dur="6s" repeatCount="indefinite"/>
-      </path>
-
-      <!-- Glowing price curve -->
-      <path d="M26 106 L68 88 L104 122 L138 76 L172 102 L206 134 L240 148 L272 174 L306 188 L342 196" fill="none" stroke="#ff525a" stroke-width="6" opacity="0.32" filter="url(#softGlow)" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M26 106 L68 88 L104 122 L138 76 L172 102 L206 134 L240 148 L272 174 L306 188 L342 196" fill="none" stroke="#ff636b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">
-        <animate attributeName="stroke-dashoffset" values="1;0;0;1" keyTimes="0;.42;.9;1" dur="6s" repeatCount="indefinite"/>
-      </path>
-
-      <!-- Animated tracker bead -->
-      <circle r="10" fill="#ff3b47" opacity="0.38" filter="url(#softGlow)">
+      <path class="areaFade" d="M26 106 L68 88 L104 122 L138 76 L172 102 L206 134 L240 148 L272 174 L306 188 L342 196 L342 212 L26 212 Z" fill="url(#priceArea)"/>
+      <path d="M26 106 L68 88 L104 122 L138 76 L172 102 L206 134 L240 148 L272 174 L306 188 L342 196" fill="none" stroke="#ff3b47" stroke-width="6.5" opacity="0.24" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="priceDraw" d="M26 106 L68 88 L104 122 L138 76 L172 102 L206 134 L240 148 L272 174 L306 188 L342 196" fill="none" stroke="#ff636b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/>
+      <circle r="11" fill="url(#redRadialGlow)" opacity="0.7">
         <animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;.42;.9;1" calcMode="linear" path="M26 106 L68 88 L104 122 L138 76 L172 102 L206 134 L240 148 L272 174 L306 188 L342 196"/>
       </circle>
       <circle r="4.5" fill="#ffffff" stroke="#ff3b47" stroke-width="1.6">
         <animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;.42;.9;1" calcMode="linear" path="M26 106 L68 88 L104 122 L138 76 L172 102 L206 134 L240 148 L272 174 L306 188 L342 196"/>
       </circle>
 
-      <!-- Nested Radar Beacon right bezel -->
+      <!-- GPU Radar Beacon -->
       <g transform="translate(398 92)">
         <circle r="34" fill="#210d11" stroke="#ff525a" stroke-opacity="0.7" stroke-width="1.1"/>
         <circle r="22" fill="none" stroke="#ff6b70" stroke-opacity="0.35" stroke-dasharray="2 4"/>
         <circle r="10" fill="#ff3b47" fill-opacity="0.22"/>
-        <path d="M0 0 L34 0 A34 34 0 0 0 22 -26 Z" fill="#ff525a" opacity="0.38">
-          <animateTransform attributeName="transform" type="rotate" values="0;360" dur="3.2s" repeatCount="indefinite"/>
-        </path>
+        <g class="spinFast">
+          <path d="M0 0 L34 0 A34 34 0 0 0 22 -26 Z" fill="#ff525a" opacity="0.38"/>
+        </g>
+        <circle class="radarPing" r="10" fill="none" stroke="#ff6b70" stroke-width="1.3"/>
         <circle r="3.5" fill="#ffffff"/>
-        <circle r="10" fill="none" stroke="#ff6b70">
-          <animate attributeName="r" values="8;36" dur="2.2s" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values="0.9;0" dur="2.2s" repeatCount="indefinite"/>
-        </circle>
       </g>
 
-      <!-- Alert Log Rows -->
       <g font-family="ui-monospace,monospace" font-size="9">
         <text x="398" y="152" text-anchor="middle" fill="#8f8589" letter-spacing="1">SIGNAL</text>
-        <text x="398" y="170" text-anchor="middle" fill="#ff7379" font-size="13" font-weight="700" opacity="0">−18.4%
-          <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.48;.5;1" dur="4s" repeatCount="indefinite"/>
-        </text>
-        <text x="398" y="170" text-anchor="middle" fill="#f5ecee" font-size="13" font-weight="700" opacity="0">−6.2%
-          <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.48;.5;1" dur="4s" repeatCount="indefinite"/>
-        </text>
+        <text class="sig1" x="398" y="170" text-anchor="middle" fill="#ff7379" font-size="13" font-weight="700">−18.4%</text>
+        <text class="sig2" x="398" y="170" text-anchor="middle" fill="#f5ecee" font-size="13" font-weight="700">−6.2%</text>
         <rect x="366" y="184" width="64" height="18" rx="9" fill="#3a0d13" stroke="#ff525a" stroke-opacity="0.6"/>
         <text x="398" y="196" text-anchor="middle" fill="#ff9fa3" font-size="8.2" letter-spacing="0.8">ALERT ON</text>
       </g>
-
-      <!-- Footer strip inside terminal -->
       <line x1="22" y1="228" x2="430" y2="228" stroke="#ffffff" stroke-opacity="0.08"/>
       <text x="24" y="250" fill="#ff9ea3" font-family="ui-monospace,monospace" font-size="10">✓ DROP DETECTED — DISPATCHED TERMINAL ALERT</text>
       <text x="428" y="250" text-anchor="end" fill="#8f8589" font-family="ui-monospace,monospace" font-size="9.5">200 OK</text>
     </g>
     
 
-    <!-- Subtle Left-Zone Readability Veil -->
     <rect x="0" y="0" width="520" height="420" fill="url(#leftMask)" pointer-events="none"/>
 
-    <!-- Editorial HUD & Typography -->
     
-    <!-- Editorial Left Zone -->
-    <g><circle cx="48" cy="48" r="3.5" fill="#ff3b47"/><circle cx="48" cy="48" r="3.5" fill="none" stroke="#ff3b47" stroke-width="1.2"><animate attributeName="r" values="3.5;10" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.85;0" dur="2.4s" repeatCount="indefinite"/></circle><text x="62" y="52" fill="#ff6d73" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="2.4">04 // PRICE SIGNALS</text></g>
+    <g><g transform="translate(48 48)"><circle class="ping" r="4" fill="none" stroke="#ff3b47" stroke-width="1.3"/><circle r="3.5" fill="#ff3b47"/></g><text x="62" y="52" fill="#ff6d73" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="2.4">04 // PRICE SIGNALS</text></g>
     <text x="42" y="122" fill="url(#titleMetal)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="44" font-weight="800" letter-spacing="-1.3">PRICE<tspan fill="#ff3b47">SENTINEL</tspan></text>
     <text x="42" y="160" fill="#beb5b8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="400">Terminal-based e-commerce price tracker</text><text x="42" y="181" fill="#beb5b8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="400">with automated drop-threshold signal alerts.</text>
     <line x1="42" y1="218" x2="210" y2="218" stroke="url(#ruleGrad)" stroke-width="2" stroke-linecap="round"/>
     <line x1="218" y1="218" x2="364" y2="218" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1"/>
     <g transform="translate(42 244)"><rect width="92" height="24" rx="12" fill="rgba(240,68,68,0.13)" stroke="rgba(255,91,96,0.48)" stroke-width="1"/><text x="46.0" y="15.5" text-anchor="middle" fill="#ff9196" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.2" letter-spacing="0.9">PYTHON CLI</text></g><g transform="translate(142 244)"><rect width="92" height="24" rx="12" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/><text x="46.0" y="15.5" text-anchor="middle" fill="#d7ced1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.2" letter-spacing="0.9">AUTOMATION</text></g><g transform="translate(242 244)"><rect width="64" height="24" rx="12" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/><text x="32.0" y="15.5" text-anchor="middle" fill="#d7ced1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.2" letter-spacing="0.9">ALERTS</text></g>
-
-    <!-- Bottom HUD Bar -->
     <line x1="42" y1="366" x2="918" y2="366" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"/>
     <text x="42" y="392" fill="#8f8589" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" letter-spacing="2">PYTHON  ·  SCRAPING  ·  CLI  ·  AUTOMATION</text>
     <g>
-      <circle cx="804.2" cy="388.5" r="3.2" fill="#ff3b47">
-        <animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite"/>
-      </circle>
+      <circle class="pulse" cx="804.2" cy="388.5" r="3.2" fill="#ff3b47"/>
       <text x="918" y="392" text-anchor="end" fill="#ff7379" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" letter-spacing="1.4">MODE · WATCH</text>
     </g>
     
 
-    <!-- Specular Glass Sweep -->
-    <g style="mix-blend-mode:screen" opacity="0.85">
-      <rect y="-20" width="120" height="460" fill="url(#shine)" transform="skewX(-22)">
-        <animate attributeName="x" values="-220;1220" dur="7.5s" begin="-1.1s" repeatCount="indefinite"/>
-      </rect>
-    </g>
+    <!-- Pure alpha specular sweep -->
+    <rect class="shineSweep" x="0" y="-20" width="130" height="460" fill="url(#shine)" style="animation-delay:-1.1s"/>
 
-    <!-- Horizontal Laser Scan -->
-    <rect x="0" width="960" height="1.5" fill="url(#scanEdge)" opacity="0.28">
-      <animate attributeName="y" values="-6;426" dur="6.6s" begin="-1.1s" repeatCount="indefinite"/>
-    </rect>
+    <!-- Pure GPU transform scan line -->
+    <rect class="scanSweep" x="0" y="0" width="960" height="1.5" fill="url(#scanEdge)" opacity="0.28" style="animation-duration:6.6s;animation-delay:-1.1s"/>
   </g>
 
-  <!-- Crisp Glass Perimeter + Animated Laser Comet -->
   <rect x="0.75" y="0.75" width="958.5" height="418.5" rx="17.5" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
-  <rect x="0.75" y="0.75" width="958.5" height="418.5" rx="17.5" fill="none" stroke="#ff525a" stroke-width="2" stroke-linecap="round" stroke-dasharray="140 2725" pathLength="2725" opacity="0.92">
-    <animate attributeName="stroke-dashoffset" values="0;-2725" dur="9.8s" repeatCount="indefinite"/>
-  </rect>
+  <rect class="borderComet" x="0.75" y="0.75" width="958.5" height="418.5" rx="17.5" fill="none" stroke="#ff525a" stroke-width="2" stroke-linecap="round" stroke-dasharray="140 2725" pathLength="2725" opacity="0.92" style="animation-duration:9.8s"/>
 </svg>

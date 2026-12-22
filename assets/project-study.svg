@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="t d">
   <title id="t">Smart Study Tracker — focus and learning system</title>
-  <desc id="d">Layered dark-glass study dashboard with animated task checkmarks, weekly focus bar chart, and radial Pomodoro countdown ring.</desc>
+  <desc id="d">GPU-composited dark-glass study dashboard with animated checkmarks, weekly bar chart, and radial Pomodoro countdown ring.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#191316"/>
@@ -11,6 +11,16 @@
       <stop offset="0%" stop-color="#ff2e3d" stop-opacity="0.30"/>
       <stop offset="48%" stop-color="#8b141e" stop-opacity="0.11"/>
       <stop offset="100%" stop-color="#08080a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="redRadialGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff2e3d" stop-opacity="0.85"/>
+      <stop offset="42%" stop-color="#ff2e3d" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ff2e3d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadowRadial" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.72"/>
+      <stop offset="70%" stop-color="#000000" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="topRim" cx="18%" cy="0%" r="65%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.08"/>
@@ -26,13 +36,13 @@
       <stop offset="100%" stop-color="#9e9397"/>
     </linearGradient>
     <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ff6b70" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffd5d7" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#ff6b70" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffe4e6" stop-opacity="0.085"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="scanEdge" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#f04444" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ff7a80" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#ff7a80" stop-opacity="0.72"/>
       <stop offset="100%" stop-color="#f04444" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="redSolid" x1="0" y1="0" x2="1" y2="1">
@@ -53,88 +63,97 @@
       <stop offset="100%" stop-color="#09080a"/>
     </linearGradient>
     <linearGradient id="leftMask" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#09080b" stop-opacity="0.92"/>
-      <stop offset="38%" stop-color="#09080b" stop-opacity="0.45"/>
+      <stop offset="0%" stop-color="#09080b" stop-opacity="0.9"/>
+      <stop offset="38%" stop-color="#09080b" stop-opacity="0.42"/>
       <stop offset="55%" stop-color="#09080b" stop-opacity="0"/>
     </linearGradient>
     <pattern id="microgrid" width="32" height="32" patternUnits="userSpaceOnUse">
       <path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity="0.036" stroke-width="1"/>
       <circle cx="0" cy="0" r="0.8" fill="#fff" fill-opacity="0.08"/>
-      <animateTransform attributeName="patternTransform" type="translate" values="0 0;32 32" dur="14s" repeatCount="indefinite"/>
     </pattern>
-    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
-    <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4.5"/></filter>
     <clipPath id="frame"><rect width="960" height="420" rx="18"/></clipPath>
     <style>
-      .pulse { animation: pulse 2.8s ease-in-out infinite; }
-      @keyframes pulse { 0%,100% { opacity: .45 } 50% { opacity: 1 } }
+      
+.gpu { transform-box: fill-box; transform-origin: center; }
+.pulse { animation: pulse 2.8s cubic-bezier(0.45,0,0.55,1) infinite; }
+.ping { transform-origin: 0 0; animation: ping 2.6s cubic-bezier(0.16,1,0.3,1) infinite; }
+.ember { animation: emberRise 6s linear infinite; }
+.floatSlow { animation: floatSlow 4.2s cubic-bezier(0.45,0,0.55,1) infinite; }
+.floatMed { animation: floatMed 3.6s cubic-bezier(0.45,0,0.55,1) infinite; }
+.haloBreathe { transform-box: fill-box; transform-origin: center; animation: haloBreathe 5.4s cubic-bezier(0.45,0,0.55,1) infinite; }
+.spinSlow { transform-origin: 0 0; animation: spinCW 42s linear infinite; }
+.spinMed { transform-origin: 0 0; animation: spinCW 16s linear infinite; }
+.spinFast { transform-origin: 0 0; animation: spinCW 3.4s linear infinite; }
+.shineSweep { animation: shineSweep 7.6s cubic-bezier(0.4,0,0.2,1) infinite; }
+.scanSweep { animation: scanSweep 6.4s linear infinite; }
+.borderComet { animation: cometLoop 9s linear infinite; }
+@keyframes pulse { 0%,100% { opacity: .48 } 50% { opacity: 1 } }
+@keyframes ping { 0% { transform: scale(1); opacity: .88 } 85%,100% { transform: scale(2.8); opacity: 0 } }
+@keyframes emberRise { 0% { transform: translate3d(0,0,0); opacity: 0 } 22% { opacity: .78 } 78% { opacity: .6 } 100% { transform: translate3d(0,-54px,0); opacity: 0 } }
+@keyframes floatSlow { 0%,100% { transform: translate3d(0,0,0) } 50% { transform: translate3d(0,-9px,0) } }
+@keyframes floatMed { 0%,100% { transform: translate3d(0,0,0) } 50% { transform: translate3d(0,-6px,0) } }
+@keyframes haloBreathe { 0%,100% { transform: scale(0.96); opacity: .76 } 50% { transform: scale(1.06); opacity: 1 } }
+@keyframes spinCW { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }
+@keyframes shineSweep { 0% { transform: translate3d(-240px,0,0) skewX(-22deg) } 65%,100% { transform: translate3d(1360px,0,0) skewX(-22deg) } }
+@keyframes scanSweep { from { transform: translate3d(0,-8px,0) } to { transform: translate3d(0,432px,0) } }
+@keyframes cometLoop { from { stroke-dashoffset: 0 } to { stroke-dashoffset: -2725 } }
+
+      
+    .ringPing { transform-origin: 0 0; animation: rStudy 2.8s cubic-bezier(0.16,1,0.3,1) infinite; }
+    .chkBox2, .chk2 { animation: cb2 6s linear infinite; }
+    .chkBox3, .chk3 { animation: cb3 6s linear infinite; }
+    .t1 { animation: tm1 2s linear infinite; }
+    .t2 { animation: tm2 2s linear infinite; }
+    @keyframes rStudy { 0% { transform: scale(1); opacity: .68 } 100% { transform: scale(1.36); opacity: 0 } }
+    @keyframes cb2 { 0%,24% { opacity: 0 } 30%,88% { opacity: 1 } 95%,100% { opacity: 0 } }
+    @keyframes cb3 { 0%,50% { opacity: 0 } 56%,88% { opacity: 1 } 95%,100% { opacity: 0 } }
+    @keyframes tm1 { 0%,49% { opacity: 1 } 50%,100% { opacity: 0 } }
+    @keyframes tm2 { 0%,49% { opacity: 0 } 50%,100% { opacity: 1 } }
+    
       @media (prefers-reduced-motion: reduce) {
-        .pulse { animation: none }
+        * { animation: none !important; }
       }
     </style>
     
     <linearGradient id="cardGlass" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1e181d"/>
-      <stop offset="100%" stop-color="#0d0b0e"/>
+      <stop offset="0%" stop-color="#1e181d"/><stop offset="100%" stop-color="#0d0b0e"/>
     </linearGradient>
     
   </defs>
 
   <g clip-path="url(#frame)">
-    <!-- Studio Obsidian Base -->
     <rect width="960" height="420" fill="url(#bg)"/>
     <rect width="960" height="420" fill="url(#microgrid)"/>
     <rect width="960" height="420" fill="url(#topRim)"/>
 
-    <!-- Atmospheric Stage Lighting -->
-    <ellipse cx="685" cy="190" rx="250" ry="175" fill="url(#halo)">
-      <animate attributeName="opacity" values="0.72;1;0.72" dur="5.2s" repeatCount="indefinite"/>
-      <animate attributeName="rx" values="238;268;238" dur="5.2s" repeatCount="indefinite"/>
-    </ellipse>
+    <ellipse class="haloBreathe" cx="685" cy="190" rx="250" ry="175" fill="url(#halo)"/>
 
-    <!-- Subtle Vertical Stage Divider -->
     <line x1="418" y1="36" x2="418" y2="348" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="2 6"/>
 
-    <!-- Floating Ember Field -->
-    <circle cx="452" cy="135" r="1.1" fill="#ff4752" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="8.1s" begin="-6.1s" repeatCount="indefinite"/><animate attributeName="cy" values="135;88" dur="8.1s" begin="-6.1s" repeatCount="indefinite"/></circle>
-<circle cx="450" cy="215" r="2.2" fill="#ffd5d7" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="6.4s" begin="-2.5s" repeatCount="indefinite"/><animate attributeName="cy" values="215;145" dur="6.4s" begin="-2.5s" repeatCount="indefinite"/></circle>
-<circle cx="685" cy="254" r="2.3" fill="#ff8d92" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="4.4s" begin="-1.1s" repeatCount="indefinite"/><animate attributeName="cy" values="254;186" dur="4.4s" begin="-1.1s" repeatCount="indefinite"/></circle>
-<circle cx="885" cy="42" r="1.7" fill="#ffd5d7" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="4.4s" begin="-1.0s" repeatCount="indefinite"/><animate attributeName="cy" values="42;0" dur="4.4s" begin="-1.0s" repeatCount="indefinite"/></circle>
-<circle cx="559" cy="151" r="2.0" fill="#ff6b70" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="5.0s" begin="-1.7s" repeatCount="indefinite"/><animate attributeName="cy" values="151;97" dur="5.0s" begin="-1.7s" repeatCount="indefinite"/></circle>
-<circle cx="469" cy="245" r="1.3" fill="#ff8d92" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="7.0s" begin="-1.7s" repeatCount="indefinite"/><animate attributeName="cy" values="245;194" dur="7.0s" begin="-1.7s" repeatCount="indefinite"/></circle>
-<circle cx="528" cy="148" r="1.3" fill="#ff8d92" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="6.2s" begin="-1.9s" repeatCount="indefinite"/><animate attributeName="cy" values="148;110" dur="6.2s" begin="-1.9s" repeatCount="indefinite"/></circle>
-<circle cx="785" cy="275" r="1.7" fill="#ff6b70" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="6.0s" begin="-3.9s" repeatCount="indefinite"/><animate attributeName="cy" values="275;241" dur="6.0s" begin="-3.9s" repeatCount="indefinite"/></circle>
-<circle cx="620" cy="63" r="2.0" fill="#ff8d92" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="5.4s" begin="-1.7s" repeatCount="indefinite"/><animate attributeName="cy" values="63;-9" dur="5.4s" begin="-1.7s" repeatCount="indefinite"/></circle>
-<circle cx="445" cy="342" r="1.5" fill="#ff4752" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="6.5s" begin="-0.4s" repeatCount="indefinite"/><animate attributeName="cy" values="342;286" dur="6.5s" begin="-0.4s" repeatCount="indefinite"/></circle>
-<circle cx="921" cy="216" r="1.1" fill="#ff8d92" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="6.0s" begin="-2.5s" repeatCount="indefinite"/><animate attributeName="cy" values="216;174" dur="6.0s" begin="-2.5s" repeatCount="indefinite"/></circle>
-<circle cx="643" cy="64" r="2.3" fill="#ffd5d7" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="7.5s" begin="-2.7s" repeatCount="indefinite"/><animate attributeName="cy" values="64;-4" dur="7.5s" begin="-2.7s" repeatCount="indefinite"/></circle>
-<circle cx="690" cy="215" r="1.7" fill="#ff8d92" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="4.2s" begin="-1.5s" repeatCount="indefinite"/><animate attributeName="cy" values="215;147" dur="4.2s" begin="-1.5s" repeatCount="indefinite"/></circle>
-<circle cx="860" cy="202" r="1.6" fill="#ffd5d7" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="8.6s" begin="-3.5s" repeatCount="indefinite"/><animate attributeName="cy" values="202;156" dur="8.6s" begin="-3.5s" repeatCount="indefinite"/></circle>
-<circle cx="573" cy="372" r="2.2" fill="#ff4752" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="5.0s" begin="-1.0s" repeatCount="indefinite"/><animate attributeName="cy" values="372;329" dur="5.0s" begin="-1.0s" repeatCount="indefinite"/></circle>
-<circle cx="816" cy="332" r="1.8" fill="#ff6b70" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="7.4s" begin="-0.4s" repeatCount="indefinite"/><animate attributeName="cy" values="332;304" dur="7.4s" begin="-0.4s" repeatCount="indefinite"/></circle>
-<circle cx="876" cy="165" r="1.2" fill="#ff6b70" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="7.2s" begin="-3.0s" repeatCount="indefinite"/><animate attributeName="cy" values="165;124" dur="7.2s" begin="-3.0s" repeatCount="indefinite"/></circle>
-<circle cx="792" cy="135" r="1.3" fill="#ff8d92" opacity="0"><animate attributeName="opacity" values="0;0.82;0" dur="7.9s" begin="-0.2s" repeatCount="indefinite"/><animate attributeName="cy" values="135;94" dur="7.9s" begin="-0.2s" repeatCount="indefinite"/></circle>
+    <circle class="ember" cx="482" cy="155" r="1.1" fill="#ffd6d8" style="animation-duration:7.0s;animation-delay:-5.9s"/>
+<circle class="ember" cx="578" cy="209" r="1.0" fill="#ffd6d8" style="animation-duration:7.5s;animation-delay:-6.9s"/>
+<circle class="ember" cx="873" cy="331" r="1.3" fill="#ff9095" style="animation-duration:6.3s;animation-delay:-2.0s"/>
+<circle class="ember" cx="431" cy="186" r="0.9" fill="#ffd6d8" style="animation-duration:5.5s;animation-delay:-3.9s"/>
+<circle class="ember" cx="865" cy="169" r="1.0" fill="#ffd6d8" style="animation-duration:5.5s;animation-delay:-2.8s"/>
+<circle class="ember" cx="828" cy="154" r="1.1" fill="#ff9095" style="animation-duration:5.4s;animation-delay:-0.9s"/>
+<circle class="ember" cx="398" cy="109" r="1.8" fill="#ffd6d8" style="animation-duration:6.0s;animation-delay:-1.9s"/>
+<circle class="ember" cx="597" cy="178" r="1.4" fill="#ffd6d8" style="animation-duration:7.3s;animation-delay:-1.6s"/>
+<circle class="ember" cx="555" cy="280" r="1.1" fill="#ffd6d8" style="animation-duration:6.7s;animation-delay:-5.5s"/>
+<circle class="ember" cx="815" cy="295" r="1.5" fill="#ffd6d8" style="animation-duration:7.0s;animation-delay:-2.8s"/>
 
-    <!-- Corner Micro Registration Marks -->
     <g fill="none" stroke="#ff5b60" stroke-opacity="0.45" stroke-width="1.2">
       <path d="M22 36V22H36 M938 36V22H924 M22 384V398H36 M938 384V398H924"/>
     </g>
 
-    <!-- Right-Stage 3D Centerpiece -->
     
     <g transform="translate(454 66)">
-      <!-- Background stacked depth card -->
+      <ellipse cx="176" cy="260" rx="188" ry="26" fill="url(#shadowRadial)" opacity="0.72"/>
       <rect x="26" y="-12" width="322" height="248" rx="14" fill="#131015" stroke="#ffffff" stroke-opacity="0.08" transform="rotate(3 187 112)"/>
-      <rect x="8" y="14" width="330" height="252" rx="14" fill="#000" opacity="0.55" filter="url(#glow)"/>
-
-      <!-- Primary Planner Card -->
       <g transform="rotate(-1.8 170 130)">
         <rect width="332" height="252" rx="14" fill="url(#cardGlass)" stroke="#62464c" stroke-opacity="0.68" stroke-width="1.1"/>
         <text x="22" y="30" fill="#f5ecee" font-family="ui-monospace,monospace" font-size="11.5" font-weight="600" letter-spacing="1.4">STUDY / WEEKLY SPRINT</text>
         <text x="310" y="30" text-anchor="end" fill="#ff7379" font-family="ui-monospace,monospace" font-size="9.5" letter-spacing="0.8">78% DONE</text>
         <line x1="22" y1="42" x2="310" y2="42" stroke="#ffffff" stroke-opacity="0.08"/>
-
-        <!-- Task Rows with animated checkmarks -->
         <g transform="translate(22 54)">
           <rect width="288" height="32" rx="6" fill="#1b161b" stroke="#ffffff" stroke-opacity="0.08"/>
           <rect x="10" y="9" width="14" height="14" rx="3" fill="#ff3b47"/>
@@ -144,28 +163,18 @@
 
           <rect y="40" width="288" height="32" rx="6" fill="#1b161b" stroke="#ffffff" stroke-opacity="0.08"/>
           <rect x="10" y="49" width="14" height="14" rx="3" fill="none" stroke="#ff525a" stroke-width="1.3"/>
-          <rect x="10" y="49" width="14" height="14" rx="3" fill="#ff3b47" opacity="0">
-            <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.22;.3;.9;1" dur="6s" repeatCount="indefinite"/>
-          </rect>
-          <path d="M13 56 L16 59 L21 52" fill="none" stroke="#160709" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="16" stroke-dashoffset="16">
-            <animate attributeName="stroke-dashoffset" values="16;16;0;0;16" keyTimes="0;.26;.34;.9;1" dur="6s" repeatCount="indefinite"/>
-          </path>
+          <rect class="chkBox2" x="10" y="49" width="14" height="14" rx="3" fill="#ff3b47"/>
+          <path class="chk2" d="M13 56 L16 59 L21 52" fill="none" stroke="#160709" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           <text x="34" y="60" fill="#efe7e9" font-family="-apple-system,Segoe UI,Arial,sans-serif" font-size="11.5">Python CLI automation</text>
           <text x="276" y="60" text-anchor="end" fill="#8f8589" font-family="ui-monospace,monospace" font-size="9.5">60m</text>
 
           <rect y="80" width="288" height="32" rx="6" fill="#1b161b" stroke="#ffffff" stroke-opacity="0.08"/>
           <rect x="10" y="89" width="14" height="14" rx="3" fill="none" stroke="#ff525a" stroke-width="1.3"/>
-          <rect x="10" y="89" width="14" height="14" rx="3" fill="#ff3b47" opacity="0">
-            <animate attributeName="opacity" values="0;0;0;1;1;0" keyTimes="0;.46;.52;.58;.9;1" dur="6s" repeatCount="indefinite"/>
-          </rect>
-          <path d="M13 96 L16 99 L21 92" fill="none" stroke="#160709" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="16" stroke-dashoffset="16">
-            <animate attributeName="stroke-dashoffset" values="16;16;16;0;0;16" keyTimes="0;.48;.54;.62;.9;1" dur="6s" repeatCount="indefinite"/>
-          </path>
+          <rect class="chkBox3" x="10" y="89" width="14" height="14" rx="3" fill="#ff3b47"/>
+          <path class="chk3" d="M13 96 L16 99 L21 92" fill="none" stroke="#160709" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           <text x="34" y="100" fill="#efe7e9" font-family="-apple-system,Segoe UI,Arial,sans-serif" font-size="11.5">SQL indexing &amp; queries</text>
           <text x="276" y="100" text-anchor="end" fill="#8f8589" font-family="ui-monospace,monospace" font-size="9.5">30m</text>
         </g>
-
-        <!-- Weekly Focus Bar Chart -->
         <g transform="translate(22 182)">
           <text x="0" y="8" fill="#8f8589" font-family="ui-monospace,monospace" font-size="8.5" letter-spacing="1.2">DAILY FOCUS HOURS</text>
           <g transform="translate(0 16)">
@@ -174,33 +183,20 @@
             <rect x="80" y="18" width="26" height="22" rx="3" fill="#3b282c"/>
             <rect x="120" y="4" width="26" height="36" rx="3" fill="url(#redSolid)"/>
             <rect x="160" y="14" width="26" height="26" rx="3" fill="#4f2228"/>
-            <rect x="200" y="0" width="26" height="40" rx="3" fill="url(#redSolid)" class="pulse"/>
+            <rect class="pulse" x="200" y="0" width="26" height="40" rx="3" fill="url(#redSolid)"/>
             <rect x="240" y="16" width="26" height="24" rx="3" fill="#35272b"/>
           </g>
         </g>
       </g>
-
-      <!-- Machined Radial Pomodoro Focus Ring -->
       <g transform="translate(384 96)">
-        <circle r="70" fill="none" stroke="#ff3b47" opacity="0.22" stroke-width="1">
-          <animate attributeName="r" values="64;86" dur="2.6s" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values="0.65;0" dur="2.6s" repeatCount="indefinite"/>
-        </circle>
+        <circle class="ringPing" r="64" fill="none" stroke="#ff3b47" stroke-width="1.2"/>
         <circle r="64" fill="#171115" stroke="#5e3a40" stroke-width="1.2"/>
         <circle r="50" fill="none" stroke="#2d2327" stroke-width="10"/>
-        <circle r="50" fill="none" stroke="url(#redSolid)" stroke-width="10" stroke-linecap="round" stroke-dasharray="235 314" transform="rotate(-90)">
-          <animate attributeName="stroke-dasharray" values="140 314;252 314;140 314" dur="5.2s" repeatCount="indefinite"/>
-        </circle>
-        <text y="-2" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,monospace" font-size="22" font-weight="700" opacity="1">25:00
-          <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.49;.5;1" dur="2s" repeatCount="indefinite"/>
-        </text>
-        <text y="-2" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,monospace" font-size="22" font-weight="700" opacity="0">24:59
-          <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.49;.5;1" dur="2s" repeatCount="indefinite"/>
-        </text>
+        <g transform="rotate(-90)"><circle class="spinMed" r="50" fill="none" stroke="url(#redSolid)" stroke-width="10" stroke-linecap="round" stroke-dasharray="220 314"/></g>
+        <text class="t1" y="-2" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,monospace" font-size="22" font-weight="700">25:00</text>
+        <text class="t2" y="-2" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,monospace" font-size="22" font-weight="700">24:59</text>
         <text y="18" text-anchor="middle" fill="#ff8489" font-family="ui-monospace,monospace" font-size="9" letter-spacing="1.8">FOCUS</text>
       </g>
-
-      <!-- Streak Badge Chip -->
       <g transform="translate(328 192)">
         <rect width="112" height="52" rx="10" fill="#161116" stroke="#ff525a" stroke-opacity="0.45"/>
         <text x="16" y="21" fill="#8f8589" font-family="ui-monospace,monospace" font-size="8.5" letter-spacing="1">STREAK</text>
@@ -209,13 +205,10 @@
     </g>
     
 
-    <!-- Subtle Left-Zone Readability Veil -->
     <rect x="0" y="0" width="520" height="420" fill="url(#leftMask)" pointer-events="none"/>
 
-    <!-- Editorial HUD & Typography -->
     
-    <!-- Editorial Left Zone -->
-    <g><circle cx="48" cy="48" r="3.5" fill="#ff3b47"/><circle cx="48" cy="48" r="3.5" fill="none" stroke="#ff3b47" stroke-width="1.2"><animate attributeName="r" values="3.5;10" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.85;0" dur="2.4s" repeatCount="indefinite"/></circle><text x="62" y="52" fill="#ff6d73" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="2.4">05 // LEARNING SYSTEM</text></g>
+    <g><g transform="translate(48 48)"><circle class="ping" r="4" fill="none" stroke="#ff3b47" stroke-width="1.3"/><circle r="3.5" fill="#ff3b47"/></g><text x="62" y="52" fill="#ff6d73" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="2.4">05 // LEARNING SYSTEM</text></g>
     
     <text x="42" y="114" fill="url(#titleMetal)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="44" font-weight="800" letter-spacing="-1.3">SMART STUDY</text>
     <text x="42" y="158" fill="url(#titleMetal)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="44" font-weight="800" letter-spacing="-1.3">TRACKER<tspan fill="#ff3b47">.</tspan></text>
@@ -224,34 +217,21 @@
     <line x1="42" y1="240" x2="210" y2="240" stroke="url(#ruleGrad)" stroke-width="2" stroke-linecap="round"/>
     <line x1="218" y1="240" x2="364" y2="240" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1"/>
     <g transform="translate(42 262)"><rect width="64" height="24" rx="12" fill="rgba(240,68,68,0.13)" stroke="rgba(255,91,96,0.48)" stroke-width="1"/><text x="32.0" y="15.5" text-anchor="middle" fill="#ff9196" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.2" letter-spacing="0.9">PYTHON</text></g><g transform="translate(114 262)"><rect width="71" height="24" rx="12" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/><text x="35.5" y="15.5" text-anchor="middle" fill="#d7ced1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.2" letter-spacing="0.9">STREAKS</text></g><g transform="translate(193 262)"><rect width="78" height="24" rx="12" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/><text x="39.0" y="15.5" text-anchor="middle" fill="#d7ced1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.2" letter-spacing="0.9">INSIGHTS</text></g>
-
-    <!-- Bottom HUD Bar -->
     <line x1="42" y1="366" x2="918" y2="366" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"/>
     <text x="42" y="392" fill="#8f8589" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" letter-spacing="2">PYTHON  ·  PRODUCTIVITY  ·  LOCAL DATA</text>
     <g>
-      <circle cx="804.2" cy="388.5" r="3.2" fill="#ff3b47">
-        <animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite"/>
-      </circle>
+      <circle class="pulse" cx="804.2" cy="388.5" r="3.2" fill="#ff3b47"/>
       <text x="918" y="392" text-anchor="end" fill="#ff7379" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" letter-spacing="1.4">MODE · FOCUS</text>
     </g>
     
 
-    <!-- Specular Glass Sweep -->
-    <g style="mix-blend-mode:screen" opacity="0.85">
-      <rect y="-20" width="120" height="460" fill="url(#shine)" transform="skewX(-22)">
-        <animate attributeName="x" values="-220;1220" dur="7.5s" begin="-3.1s" repeatCount="indefinite"/>
-      </rect>
-    </g>
+    <!-- Pure alpha specular sweep -->
+    <rect class="shineSweep" x="0" y="-20" width="130" height="460" fill="url(#shine)" style="animation-delay:-3.1s"/>
 
-    <!-- Horizontal Laser Scan -->
-    <rect x="0" width="960" height="1.5" fill="url(#scanEdge)" opacity="0.28">
-      <animate attributeName="y" values="-6;426" dur="6.8s" begin="-3.1s" repeatCount="indefinite"/>
-    </rect>
+    <!-- Pure GPU transform scan line -->
+    <rect class="scanSweep" x="0" y="0" width="960" height="1.5" fill="url(#scanEdge)" opacity="0.28" style="animation-duration:6.8s;animation-delay:-3.1s"/>
   </g>
 
-  <!-- Crisp Glass Perimeter + Animated Laser Comet -->
   <rect x="0.75" y="0.75" width="958.5" height="418.5" rx="17.5" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
-  <rect x="0.75" y="0.75" width="958.5" height="418.5" rx="17.5" fill="none" stroke="#ff525a" stroke-width="2" stroke-linecap="round" stroke-dasharray="140 2725" pathLength="2725" opacity="0.92">
-    <animate attributeName="stroke-dashoffset" values="0;-2725" dur="10.2s" repeatCount="indefinite"/>
-  </rect>
+  <rect class="borderComet" x="0.75" y="0.75" width="958.5" height="418.5" rx="17.5" fill="none" stroke="#ff525a" stroke-width="2" stroke-linecap="round" stroke-dasharray="140 2725" pathLength="2725" opacity="0.92" style="animation-duration:10.2s"/>
 </svg>
